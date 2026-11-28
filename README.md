@@ -147,17 +147,26 @@ The visualizer simulates a small set of library functions:
 
 | Purpose | Functions |
 | --- | --- |
-| Heap allocation | `malloc`, `free` |
+| Heap allocation | `malloc`, `calloc`, `free` |
+| Memory | `memset` |
 | Output | `printf`, `puts`, `putchar` |
 | Input | `getchar`, `fgets`, `scanf` |
 
-`printf` supports literal text, `%%`, `%d`, `%u`, `%ld`, `%lu`, `%c`, `%s`, and `%p`.
+`printf` supports literal text, `%%`, `%d`, `%u`, `%x`, `%ld`, `%lu`, `%lx`, `%c`, `%s`, and `%p`, each with an optional field width; the integer conversions also take the `0` flag, as in `%016lx`.
 
 `scanf` supports one `%d` or `%ld` conversion.
 
 For `fgets`, pass the buffer address in `x0`, its size in `w1`, and `0` in `x2` to select simulated stdin.
 
 These functions are simulated by the backend; the project does not load or execute a full C standard library.
+
+## Assignment modules
+
+Some assignments have students write one function in assembly and build it with C files the course provides. A program with no `main` that defines `BigInt_add` (Assignment 5) runs linked with the course's `fib.c` and `bigint.c`, as `gcc217 fib.c bigint.c bigintadd.s` would build it on armlab. The program reads `n` from stdin, since there is no command line.
+
+- `backend/harness/fib.c` is the course code, with the few changes listed at its top. `build_harness.py` compiles it to `fib.s`, which is committed, so the server needs no C compiler.
+- `backend/linker.py` assembles that code once, at its own addresses, and links the student's function into it.
+- Only the student's instructions are recorded. The C code runs at full speed between them, folded into the step where the function returns, and a run longer than the trace finishes unrecorded so its output is complete.
 
 ## How it works
 
@@ -180,7 +189,7 @@ This is an educational assembly simulator, with support focused on the COS 217 i
 - Limited library support; no file I/O or arbitrary external functions.
 - No floating-point formatting or full `printf`/`scanf` syntax.
 - Execution is limited to 10,000 instruction steps.
-- The simulated heap is 16 KiB.
+- The simulated heap is 16 KiB (2 MiB for a program linked with course C code).
 - Input and output each have a 1 MiB limit.
 - Strings and input/output operate on UTF-8 bytes.
 - Memory checks detect several invalid accesses but cannot identify every pointer or buffer error.
