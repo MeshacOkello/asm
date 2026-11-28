@@ -1,13 +1,16 @@
 """Limited LP64/AAPCS64 stdio simulation over Unicorn memory and byte streams."""
 import re
 
-from heap import HEAP_END, HEAP_START, HeapError
+from heap import HeapError
 
 MAX_IO_BYTES = 1 << 16
 MAX_STREAM_BYTES = 1 << 20
 # The C locale's whitespace: space, \t, \n, \v, \f and \r.
 WHITESPACE = b' \t\n\r\v\f'
 EOF = -1
+# The FILE * values the linked C code passes for stdout and stderr.
+STDOUT = 1
+STDERR = 2
 
 
 class LibraryError(HeapError):
@@ -40,7 +43,7 @@ class LibraryMemory:
             raise LibraryError(f'invalid {size}-byte {kind} at ', pointer)
         if kind == 'write' and not region[2]:
             raise LibraryError('write into read-only memory at ', pointer)
-        if address < HEAP_END and address + size > HEAP_START:
+        if address < self.heap.end and address + size > self.heap.start:
             # Validate before writing without marking any bytes initialized.
             self.heap.record_access(address, size, 'read')
 
@@ -98,6 +101,7 @@ def isspace(value):
 
 
 PRINTF_FLAGS = b'-+ #0'
+INTEGER_CONVERSIONS = ('d', 'u', 'x', 'ld', 'lu', 'lx')
 
 
 def printf_width(fmt, index):
@@ -118,10 +122,11 @@ def printf_width(fmt, index):
 
 
 def printf_parts(fmt):
-    """Literal bytes and (conversion, width) pairs for a printf format.
+    """Literal bytes and (conversion, width, zero_pad) triples for a format.
 
     Of the conversion specification only a literal decimal field width is
-    supported, as in %7ld; flags, precision and * widths are refused.
+    supported, as in %7ld, optionally with the 0 flag, as in %016lx. Other
+    flags, precision and * widths are refused.
     """
     parts = []
     literal = bytearray()
@@ -139,10 +144,14 @@ def printf_parts(fmt):
         if literal:
             parts.append(bytes(literal))
             literal.clear()
+        zero_pad = index < len(fmt) and fmt[index] == ord('0')
+        if zero_pad:
+            index += 1
         if index < len(fmt) and fmt[index] in PRINTF_FLAGS:
             raise LibraryError(
                 f"This printf format uses the '{chr(fmt[index])}' flag, which the simulator does not "
-                'support. A plain field width such as %7ld is supported.', kind='unsupported')
+                'support. A plain field width such as %7ld, or %07ld to pad with zeros, is supported.',
+                kind='unsupported')
         if index < len(fmt) and fmt[index] == ord('*'):
             raise LibraryError(
                 'This printf format takes its field width from an argument (*), which the simulator '
@@ -159,15 +168,59 @@ def printf_parts(fmt):
         if index >= len(fmt):
             raise LibraryError('The printf format string ends in the middle of a conversion.',
                                kind='unsupported')
-        conversion = modifier + bytes([fmt[index]])
+        conversion = (modifier + bytes([fmt[index]])).decode('ascii', 'replace')
         index += 1
-        if conversion not in (b'd', b'u', b'ld', b'lu', b'c', b's', b'p'):
+        if conversion not in INTEGER_CONVERSIONS + ('c', 's', 'p'):
             raise LibraryError(
                 'This printf conversion is not one the simulator supports.', kind='unsupported')
-        parts.append((conversion.decode('ascii'), width))
+        if zero_pad and conversion not in INTEGER_CONVERSIONS:
+            raise LibraryError(
+                f"This printf format uses the 0 flag with %{conversion}. The 0 flag pads numbers "
+                'with zeros, so it only applies to %d, %u and %x and their long forms.',
+                kind='unsupported')
+        parts.append((conversion, width, zero_pad))
     if literal:
         parts.append(bytes(literal))
     return parts
+
+
+def format_printf(fmt, argument, memory, first=1):
+    """The bytes printf writes for `fmt`, taking arguments from `first` on."""
+    output = bytearray()
+    index = first
+    for part in printf_parts(fmt):
+        if isinstance(part, bytes):
+            text = part
+        else:
+            conversion, width, zero_pad = part
+            value = argument(index)
+            index += 1
+            if conversion in INTEGER_CONVERSIONS:
+                bits = 64 if conversion.startswith('l') else 32
+                number = integer(value, bits, conversion.endswith('d'))
+                text = (f'{number:x}' if conversion.endswith('x') else str(number)).encode('ascii')
+            elif conversion == 'c':
+                text = bytes([value & 255])
+            elif conversion == 's':
+                text = memory.c_string(value)
+            else:
+                text = f'0x{value:x}'.encode('ascii')
+            # Pad on the left to the field width, counted in bytes as C
+            # does; a longer value is printed whole, never cut. Zeros go
+            # after the sign.
+            if width > len(text):
+                if len(output) + width > MAX_IO_BYTES:
+                    raise LibraryError('printf output exceeds 65536 bytes per call',
+                                       kind='unsupported')
+                if zero_pad:
+                    sign = text[:1] if text[:1] == b'-' else b''
+                    text = sign + b'0' * (width - len(text)) + text[len(sign):]
+                else:
+                    text = b' ' * (width - len(text)) + text
+        if len(output) + len(text) > MAX_IO_BYTES:
+            raise LibraryError('printf output exceeds 65536 bytes per call', kind='unsupported')
+        output.extend(text)
+    return bytes(output)
 
 
 class Stdio:
@@ -216,37 +269,18 @@ class Stdio:
 
     def call(self, name, argument, memory, context):
         if name == 'printf':
-            parts = printf_parts(memory.c_string(argument(0)))
-            output = bytearray()
-            index = 1
-            for part in parts:
-                if isinstance(part, bytes):
-                    text = part
-                else:
-                    conversion, width = part
-                    value = argument(index)
-                    index += 1
-                    if conversion in ('d', 'u', 'ld', 'lu'):
-                        bits = 64 if conversion.startswith('l') else 32
-                        text = str(integer(value, bits, conversion.endswith('d'))).encode('ascii')
-                    elif conversion == 'c':
-                        text = bytes([value & 255])
-                    elif conversion == 's':
-                        text = memory.c_string(value)
-                    else:
-                        text = f'0x{value:x}'.encode('ascii')
-                    # Pad on the left to the field width, counted in bytes as C
-                    # does; a longer value is printed whole, never cut.
-                    if width > len(text):
-                        if len(output) + width > MAX_IO_BYTES:
-                            raise LibraryError('printf output exceeds 65536 bytes per call',
-                                               kind='unsupported')
-                        text = b' ' * (width - len(text)) + text
-                if len(output) + len(text) > MAX_IO_BYTES:
-                    raise LibraryError('printf output exceeds 65536 bytes per call', kind='unsupported')
-                output.extend(text)
+            output = format_printf(memory.c_string(argument(0)), argument, memory)
             self.emit(output)
             return len(output)
+        if name == 'fprintf':
+            # stdout and stderr both go to the one output a terminal shows.
+            if argument(0) not in (STDOUT, STDERR):
+                raise LibraryError('fprintf supports stdout and stderr only', kind='unsupported')
+            output = format_printf(memory.c_string(argument(1)), argument, memory, first=2)
+            self.emit(output)
+            return len(output)
+        if name == 'fflush':
+            return 0
         if name == 'puts':
             self.emit(memory.c_string(argument(0)) + b'\n')
             return 0

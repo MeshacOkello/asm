@@ -10,6 +10,7 @@ from unicorn import UcError
 import errors
 from assembler import AssemblyError
 from assembly_worker import AssemblyTimeout, assemble_in_worker, timeout_error
+from linker import attach as link_program
 from responses import MAX_SOURCE_BYTES, bad_request, error_response, parse_body
 from heap import HeapError
 from library_io import InputProtocolError
@@ -147,7 +148,7 @@ def simulate():
     try:
         # In a worker process: Keystone can hang on malformed source in native
         # code, and a hang there must not take this backend with it.
-        program = assemble_in_worker(assembly_code)
+        program = link_program(assemble_in_worker(assembly_code))
     except AssemblyError as error:
         return error_response(errors.assembly_error(
             error.message, line=error.line, source=assembly_code,
@@ -174,6 +175,7 @@ def simulate():
             stdout_states,
             stdout,
             status,
+            folded,
         ) = run_program(program, input_events, execution_limit)
     except InputProtocolError as error:
         # The submitted input does not match the run being continued, so the
@@ -203,6 +205,7 @@ def simulate():
         library_calls,
         pointer_states,
         status.get('returned'),
+        folded,
     )
 
     response = {

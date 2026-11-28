@@ -126,11 +126,15 @@ class IsspaceTests(unittest.TestCase):
 class PrintfWidthParsingTests(unittest.TestCase):
     def test_widths_attach_to_their_conversion(self):
         self.assertEqual(printf_parts(b'%7ld %7ld %7ld\n'),
-                         [('ld', 7), b' ', ('ld', 7), b' ', ('ld', 7), b'\n'])
-        self.assertEqual(printf_parts(b'%d|%12s|%1c'), [('d', 0), b'|', ('s', 12), b'|', ('c', 1)])
+                         [('ld', 7, False), b' ', ('ld', 7, False), b' ', ('ld', 7, False), b'\n'])
+        self.assertEqual(printf_parts(b'%d|%12s|%1c'),
+                         [('d', 0, False), b'|', ('s', 12, False), b'|', ('c', 1, False)])
+
+    def test_zero_flag_pads_integer_conversions(self):
+        self.assertEqual(printf_parts(b'%016lx.%06ld'), [('lx', 16, True), b'.', ('ld', 6, True)])
 
     def test_width_is_bounded_while_it_is_read(self):
-        self.assertEqual(printf_parts(b'%65536d'), [('d', 65536)])
+        self.assertEqual(printf_parts(b'%65536d'), [('d', 65536, False)])
         for fmt in (b'%65537d', b'%99999999999999999999999999d'):
             with self.subTest(fmt=fmt), self.assertRaises(LibraryError) as raised:
                 printf_parts(fmt)
@@ -233,13 +237,21 @@ word: .asciz "abc"'''
         self.assertEqual(output(trace), '')
 
     def test_unsupported_format_features_stay_explicit_errors(self):
-        for fmt in ('%-5d', '%+d', '% d', '%#lu', '%05d', '%*d', '%5.2d', '%.3s', '%7', '%7f', '%65537d'):
+        for fmt in ('%-5d', '%+d', '% d', '%#lu', '%00d', '%05c', '%*d', '%5.2d', '%.3s', '%7', '%7f', '%65537d'):
             with self.subTest(fmt=fmt):
                 trace = self.simulate(f'adr x0, format\nbl printf\n.rodata\nformat: .asciz "{fmt}"', code=400)
                 self.assertEqual(trace['error_info']['kind'], 'unsupported')
                 self.assertRegex(trace['error'], 'printf (conversion|format)')
                 self.assertEqual(trace['executed_lines'], [None, 1])
                 self.assertEqual(output(trace), '')
+
+    def test_hexadecimal_and_zero_padded_conversions(self):
+        trace = self.printf('[%x|%lx|%016lx|%05d|%5x]', 255, 0xfffffffffffffffe & 0xffff, 0x37, -42, 0xab)
+        self.assertEqual(output(trace), '[ff|fffe|0000000000000037|-0042|   ab]')
+
+    def test_32_bit_hexadecimal_ignores_the_upper_half(self):
+        trace = self.simulate('adr x0, format\nmov x1, #-1\nbl printf\n.rodata\nformat: .asciz "%x %lx"')
+        self.assertEqual(output(trace), 'ffffffff 0')
 
     # The word-count program --------------------------------------------------
 

@@ -804,6 +804,12 @@ def explain_heap_call(call, argument, result, numbers):
         return explain_isspace(argument, result, numbers)
     if call in ('printf', 'puts', 'putchar'):
         return f"{call} writes to stdout and returns {numbers.data(result)} in w0."
+    if call == 'calloc':
+        if result == 0:
+            return "calloc could not allocate the memory. It returns NULL in x0."
+        return f"calloc allocates zeroed memory at {numbers.address(result)} and returns the address in x0."
+    if call == 'memset':
+        return f"memset fills memory starting at {numbers.address(argument)} and returns that address in x0."
     if argument == 0:
         return "free(NULL) leaves the heap unchanged."
     return f"free releases the allocation at {numbers.address(argument)}."
@@ -817,16 +823,36 @@ def explain_program_return(returned, numbers):
             f"In this simulator, {function} hands control back to the system and execution stops.")
 
 
+def explain_folded(info, statement, before, returned, numbers):
+    """A step after which the C code a linked program is part of ran."""
+    if info['kind'] == 'unrecorded':
+        return (f"The trace holds the first {numbers.data(info['limit'])} instructions, so the rest "
+                f"of the program ran without being recorded. main returned "
+                f"{numbers.data(returned['value'])}, and the output is complete.")
+    function = info.get('function')
+    text = f"ret returns to the caller at {numbers.address(info['return_address'])}."
+    if info['kind'] == 'call':
+        return f"{text} The caller runs until it calls {function} again, with new arguments in x0 to x2."
+    return f"{text} The caller runs to the end of the program: main returned {numbers.data(returned['value'])}."
+
+
 # `returned` is the trace status's record of the first function returning, if
 # it did; that ret ends the program rather than going back to a caller.
+# `folded` names the steps of a linked program after which its C code ran.
 def explain_trace(executed_statements, register_states, stack_states, memory_accesses, library_calls, pointer_states,
-                  returned=None):
+                  returned=None, folded=None):
     explanations = [None]
     explanation_parts = [None]
+    folded = folded or {}
     for i, statement in enumerate(executed_statements, start=1):
         before, after = register_states[i - 1:i + 1]
         numbers = ExplanationNumbers()
         call = library_calls.get(before[PC])
+        if i in folded:
+            plain, parts = numbers.render(explain_folded(folded[i], statement, before, returned, numbers))
+            explanations.append(plain)
+            explanation_parts.append(parts)
+            continue
         if call:
             text = explain_heap_call(call, before[0], after[0], numbers)
         elif returned and returned['step'] == i:

@@ -19,7 +19,10 @@ class HeapSimulationTests(unittest.TestCase):
             {
                 'address': allocation['address'],
                 'size': allocation['size'],
-                'contents': ''.join(heap['chunks'][chunk_id] for chunk_id in allocation['chunks']),
+                # A run of one repeated chunk is sent as [chunk, count].
+                'contents': ''.join(
+                    heap['chunks'][entry[0]] * entry[1] if isinstance(entry, list) else heap['chunks'][entry]
+                    for entry in allocation['chunks']),
             }
             for allocation in heap['versions']
         ]

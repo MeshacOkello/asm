@@ -10,12 +10,19 @@ SNAPSHOT_CHUNK_SIZE = 256
 # Library functions a program may call with bl. A label of the same name in
 # the program takes precedence, so a student's own labs or puts runs as code.
 # New names go at the end so existing call addresses do not move.
+LIBRARY_START = 0x410000
 LIBRARY_SYMBOLS = {
-    name: 0x410000 + index * 4
+    name: LIBRARY_START + index * 4
     for index, name in enumerate(
         ('malloc', 'free', 'printf', 'puts', 'putchar', 'getchar', 'fgets', 'scanf', 'labs',
-         'isspace'))
+         'isspace', 'calloc', 'memset', 'fprintf', 'fflush', 'exit', 'clock'))
 }
+LIBRARY_END = LIBRARY_START + 4 * len(LIBRARY_SYMBOLS)
+# The C side a program can be linked with (see linker.py) uses these as well.
+# A student's own program sees only the others.
+HARNESS_ONLY = frozenset({'fprintf', 'fflush', 'exit', 'clock'})
+PROGRAM_LIBRARY = {name: address for name, address in LIBRARY_SYMBOLS.items()
+                   if name not in HARNESS_ONLY}
 LONG_MIN = -(1 << 63)
 
 
@@ -61,14 +68,37 @@ class Allocation:
     contents: bytes | None = None
     snapshot_id: int | None = None
     initialized_changed: bool = False
+    # Set by any write that may have changed the bytes, so a snapshot only
+    # re-reads allocations that could differ from their last version.
+    dirty: bool = True
+
+
+def run_length(chunks):
+    """Chunk ids with each run of a repeated id written as [id, count].
+
+    A large allocation is mostly one repeated chunk (zeros, or all ones), so
+    a version lists a handful of runs instead of one id per 256 bytes.
+    """
+    encoded = []
+    for chunk in chunks:
+        if encoded and isinstance(encoded[-1], list) and encoded[-1][0] == chunk:
+            encoded[-1][1] += 1
+        elif encoded and encoded[-1] == chunk:
+            encoded[-1] = [chunk, 2]
+        else:
+            encoded.append(chunk)
+    return encoded
 
 
 class Heap:
-    def __init__(self):
-        self.available = [(HEAP_START, HEAP_SIZE)]
+    def __init__(self, start=HEAP_START, size=HEAP_SIZE):
+        self.start = start
+        self.size = size
+        self.end = start + size
+        self.available = [(start, size)]
         self.active = {}
         self.starts = []
-        self.freed = bytearray(HEAP_SIZE)
+        self.freed = bytearray(size)
         self.freed_starts = set()
         self.snapshots = []
         self.chunks = []
@@ -88,7 +118,7 @@ class Heap:
                 self.available[index] = (address + reserved, length - reserved)
             self.active[address] = Allocation(address, size, reserved, bytearray(size))
             insort(self.starts, address)
-            offset = address - HEAP_START
+            offset = address - self.start
             self.freed[offset:offset + reserved] = bytes(reserved)
             self.freed_starts.discard(address)
             return address
@@ -114,7 +144,7 @@ class Heap:
 
         self.starts.pop(bisect_left(self.starts, address))
         self.freed_starts.add(address)
-        offset = address - HEAP_START
+        offset = address - self.start
         self.freed[offset:offset + allocation.size] = b'\x01' * allocation.size
 
         size = allocation.reserved
@@ -133,14 +163,27 @@ class Heap:
                 self.available.pop(index)
         self.available.insert(index, (address, size))
 
+    def initialize(self, address):
+        """Mark every byte of the allocation at `address` as written (calloc)."""
+        allocation = self.active[address]
+        allocation.initialized[:] = b'\x01' * allocation.size
+        allocation.initialized_changed = True
+        allocation.dirty = True
+
+    def mark_dirty(self):
+        """Memory changed in ways the access hooks did not see."""
+        for allocation in self.active.values():
+            allocation.dirty = True
+
     def record_access(self, address, size, kind):
         end = address + size
-        if address >= HEAP_END or end <= HEAP_START:
+        if address >= self.end or end <= self.start:
             return
 
         allocation = self.allocation_at(address)
         if allocation and end <= allocation.address + allocation.size:
             if kind == 'write':
+                allocation.dirty = True
                 offset = address - allocation.address
                 initialized = allocation.initialized
                 if 0 in initialized[offset:offset + size]:
@@ -148,9 +191,9 @@ class Heap:
                     allocation.initialized_changed = True
             return
 
-        offset = address - HEAP_START
+        offset = address - self.start
         problem = 'out-of-bounds heap access'
-        if allocation is None and 0 <= offset < HEAP_SIZE and self.freed[offset]:
+        if allocation is None and 0 <= offset < self.size and self.freed[offset]:
             problem = 'use-after-free'
         raise HeapError(
             f'{problem}: ', {'kind': 'data', 'value': str(size)},
@@ -161,6 +204,10 @@ class Heap:
         active_snapshots = []
         for address in self.starts:
             allocation = self.active[address]
+            if not allocation.dirty:
+                active_snapshots.append(allocation.snapshot_id)
+                continue
+            allocation.dirty = False
             data = bytes(read_memory(address, allocation.size)) if allocation.size else b''
             if data != allocation.contents or allocation.initialized_changed:
                 # Reuse unchanged chunks across versions so a one-byte
@@ -181,6 +228,7 @@ class Heap:
                 allocation.contents = data
                 allocation.initialized_changed = False
                 allocation.snapshot_id = len(self.snapshots)
-                self.snapshots.append({'address': address, 'size': allocation.size, 'chunks': chunks})
+                self.snapshots.append({'address': address, 'size': allocation.size,
+                                       'chunks': run_length(chunks)})
             active_snapshots.append(allocation.snapshot_id)
         return active_snapshots

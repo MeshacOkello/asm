@@ -1,4 +1,5 @@
 """Assemble a sectioned ARM64 program with Keystone."""
+import ast
 import difflib
 import re
 from dataclasses import dataclass, replace
@@ -8,7 +9,7 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks, KsError
 from errors import (
     ASSEMBLY, UNSUPPORTED, describe_keystone_error, instruction_failure,
 )
-from heap import LIBRARY_SYMBOLS
+from heap import PROGRAM_LIBRARY
 from instruction_parser import parse_number
 
 PAGE_SIZE = 0x1000
@@ -50,6 +51,9 @@ STRING_DIRECTIVES = {'.ascii', '.asciz', '.string'}
 RESERVE_DIRECTIVES = {'.space', '.skip', '.zero'}
 ALIGN_DIRECTIVES = {'.align', '.p2align', '.balign'}
 METADATA = {'.global', '.globl', '.type', '.size', '.local', '.hidden', '.extern'}
+# "name .req register" names a register, as in "ULCARRY .req x22".
+REGISTER_ALIAS = re.compile(rf'^({NAME})\s+\.req\s+(\S+)$', re.IGNORECASE | re.ASCII)
+REGISTER_NAME = re.compile(r'[xw](?:[12]?\d|30)|sp|wsp|xzr|wzr|fp|lr', re.IGNORECASE)
 
 
 class AssemblyError(ValueError):
@@ -106,6 +110,9 @@ class Program:
     instructions: dict[int, Statement]
     # The section each label was defined in.
     owners: dict[str, str]
+    # The C code this program is linked with, if it is one module of a
+    # larger program (linker.py).
+    harness: object = None
 
 
 def page_size(size):
@@ -229,17 +236,130 @@ def source_statements(source):
             yield Statement(line, tuple(labels), text)
 
 
+ARITHMETIC_IMMEDIATE = {'add', 'adds', 'sub', 'subs', 'cmp', 'cmn'}
+CONSTANT_OPERATORS = (ast.Add, ast.Sub, ast.Mult, ast.FloorDiv, ast.Mod, ast.LShift, ast.RShift,
+                      ast.BitOr, ast.BitAnd, ast.BitXor, ast.USub, ast.UAdd, ast.Invert)
+
+
+def evaluate_constant(expression, values):
+    """The value of an integer expression over known .equ constants, or None.
+
+    Only literals, known names and arithmetic are understood; anything else,
+    such as a label, leaves the expression to Keystone.
+    """
+    expression = expression.strip().lstrip('#').replace('/', '//')
+    try:
+        tree = ast.parse(expression, mode='eval')
+    except SyntaxError:
+        return None
+
+    def value(node):
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            return node.value
+        if isinstance(node, ast.Name) and node.id in values:
+            return values[node.id]
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, CONSTANT_OPERATORS):
+            operand = value(node.operand)
+            return {ast.USub: lambda: -operand, ast.UAdd: lambda: operand,
+                    ast.Invert: lambda: ~operand}[type(node.op)]()
+        if isinstance(node, ast.BinOp) and isinstance(node.op, CONSTANT_OPERATORS):
+            left, right = value(node.left), value(node.right)
+            if isinstance(node.op, (ast.FloorDiv, ast.Mod)) and right == 0:
+                raise ValueError
+            if isinstance(node.op, (ast.LShift, ast.RShift)) and not 0 <= right < 64:
+                raise ValueError
+            return {ast.Add: int.__add__, ast.Sub: int.__sub__, ast.Mult: int.__mul__,
+                    ast.FloorDiv: int.__floordiv__, ast.Mod: int.__mod__, ast.LShift: int.__lshift__,
+                    ast.RShift: int.__rshift__, ast.BitOr: int.__or__, ast.BitAnd: int.__and__,
+                    ast.BitXor: int.__xor__}[type(node.op)](left, right)
+        raise ValueError
+
+    try:
+        return value(tree.body)
+    except (ValueError, KeyError):
+        return None
+
+
+def shift_immediate(text, values):
+    """Write a named immediate that only fits shifted as "#n, lsl #12".
+
+    The GNU assembler accepts "cmp x0, MAX_DIGITS" with MAX_DIGITS 32768 and
+    encodes it as #8, lsl #12. Keystone does that for a literal, but not for a
+    named constant, so the value is substituted here.
+    """
+    parts = text.split(None, 1)
+    if len(parts) < 2 or parts[0].lower() not in ARITHMETIC_IMMEDIATE:
+        return text
+    operands = directive_arguments(parts[1])
+    if len(operands) not in (2, 3):
+        return text
+    last = operands[-1].strip().lstrip('#')
+    if not any(match[0] in values for match in IDENTIFIER.finditer(last)):
+        return text
+    value = evaluate_constant(last, values)
+    if value is None or 0 <= value <= 0xFFF or value % 0x1000 or not 0 < value >> 12 <= 0xFFF:
+        return text
+    operands[-1] = f'#{value >> 12}, lsl #12'
+    return f"{parts[0]} {', '.join(operand.strip() for operand in operands)}"
+
+
+def alias_variants(name):
+    # The GNU assembler also accepts an alias in all upper or all lower case.
+    return {name, name.lower(), name.upper()}
+
+
+def resolve_aliases(text, aliases):
+    """An instruction with each register alias in its operands replaced."""
+    parts = text.split(None, 1)
+    if len(parts) < 2:
+        return text
+    operands = IDENTIFIER.sub(lambda match: aliases.get(match[0], match[0]), parts[1])
+    return f'{parts[0]} {operands}'
+
+
+def define_alias(statement, match, aliases):
+    name, register = match.groups()
+    register = aliases.get(register, register)
+    if not REGISTER_NAME.fullmatch(register):
+        raise AssemblyError(
+            f'"{register}" is not a register, so "{name}" cannot name it.', line=statement.line,
+            suggestion=f'Write a register after .req, as in "{name} .req x19".')
+    if REGISTER_NAME.fullmatch(name):
+        raise AssemblyError(
+            f'"{name}" is already a register name, so it cannot be an alias.', line=statement.line)
+    for variant in alias_variants(name):
+        aliases[variant] = register.lower()
+
+
 def split_sections(source):
     check_literals(source)
     sections = {name: [] for name in SECTION_NAMES}
     constants = {name: [] for name in SECTION_NAMES}
     owners = {}
+    aliases = {}
+    # The values of the .equ constants defined so far, where they are plain
+    # arithmetic, for shift_immediate.
+    values = {}
     section = '.text'
     reserved = 0
     for statement in source_statements(source):
+        alias = REGISTER_ALIAS.match(statement.text)
+        if alias:
+            define_alias(statement, alias, aliases)
+            statement = Statement(statement.line, statement.labels, '')
+        elif statement.is_instruction:
+            text = resolve_aliases(statement.text, aliases) if aliases else statement.text
+            text = shift_immediate(text, values) if values else text
+            if text != statement.text:
+                statement = Statement(statement.line, statement.labels, text)
         parts = statement.text.split(None, 1)
         directive = parts[0].lower() if parts else ''
         operands = parts[1] if len(parts) == 2 else ''
+        if directive == '.unreq':
+            for variant in alias_variants(operands.strip()):
+                aliases.pop(variant, None)
+            statement = Statement(statement.line, statement.labels, '')
+            directive = ''
         for label in statement.labels:
             if label in owners:
                 raise AssemblyError(
@@ -263,6 +383,12 @@ def split_sections(source):
 
         if directive in {'.equ', '.set', '.equiv'}:
             constants[section].append(statement)
+            name, _, expression = operands.partition(',')
+            value = evaluate_constant(expression, values) if expression.strip() else None
+            if value is None:
+                values.pop(name.strip(), None)
+            else:
+                values[name.strip()] = value
         elif directive in METADATA:
             statement = Statement(statement.line, statement.labels, '')
         elif directive in ALIGN_DIRECTIVES or directive in RESERVE_DIRECTIVES:
@@ -651,7 +777,15 @@ def signed64(value):
     return value - (1 << 64) if value >= 1 << 63 else value
 
 
-def assemble_program(source):
+def assemble_program(source, *, text_start=TEXT_START, data_start=STACK_END,
+                     text_end=STACK_START, library=None):
+    """Assemble `source` into a Program.
+
+    A student's program is laid out from TEXT_START, with its data after the
+    stack. The C code a program can be linked with (linker.py) is assembled
+    elsewhere with the same rules, and with the library functions only it uses.
+    """
+    library = PROGRAM_LIBRARY if library is None else library
     sections, constants, owners = split_sections(source)
     assembler = Ks(KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN)
     constant_names = {
@@ -660,7 +794,7 @@ def assemble_program(source):
         if len(statement.text.split(None, 1)) == 2
     }
     library_symbols = {
-        name: address for name, address in LIBRARY_SYMBOLS.items()
+        name: address for name, address in library.items()
         if name not in owners and name not in constant_names
     }
     marker_prefix = '__simulator_location_'
@@ -676,7 +810,7 @@ def assemble_program(source):
     # other sections. The final pass reassembles their contents with real symbols.
     layouts = {}
     symbols = {}
-    address = STACK_END
+    address = data_start
     for name in SECTION_NAMES[1:]:
         externals = {label: 0 for label, owner in owners.items() if owner != name}
         data, labels, _, _ = assemble_section(assembler, name, address, sections[name], external_constants[name], library_symbols | externals, marker_prefix)
@@ -685,14 +819,14 @@ def assemble_program(source):
         address += page_size(max(len(data), 1))
 
     code, labels, instructions, _ = assemble_section(
-        assembler, '.text', TEXT_START, sections['.text'], external_constants['.text'], library_symbols | symbols, marker_prefix,
+        assembler, '.text', text_start, sections['.text'], external_constants['.text'], library_symbols | symbols, marker_prefix,
     )
-    if TEXT_START + len(code) > STACK_START:
+    if text_start + len(code) > text_end:
         raise AssemblyError(
-            f'The program has more code than the {STACK_START - TEXT_START} bytes '
+            f'The program has more code than the {text_end - text_start} bytes '
             'the simulator reserves for instructions.', context='.text')
     symbols.update(labels)
-    image = [Section('.text', TEXT_START, len(code), code)]
+    image = [Section('.text', text_start, len(code), code)]
 
     for name, (address, size) in layouts.items():
         externals = {label: value for label, value in symbols.items() if owners[label] != name}

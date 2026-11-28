@@ -218,7 +218,7 @@ format:.asciz "%ld"'''
         self.assertIn('scanf returns', trace['explanations'][-1])
 
     def test_unsupported_printf_formats_are_explicit_errors(self):
-        for fmt in ('%f', '%lld', '%02d', '%.2d', '%ls', '%hhu', '%*d', '%n', '%'):
+        for fmt in ('%f', '%lld', '%-2d', '%.2d', '%ls', '%hhu', '%*d', '%n', '%', '%05s'):
             with self.subTest(fmt=fmt):
                 trace = self.simulate(f'adr x0,format\nbl printf\n.rodata\nformat:.asciz "{fmt}"', code=400)
                 self.assertEqual(trace['error_info']['kind'], 'unsupported')
