@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extendHistory, stdoutAt, inputPrompt } from './history.js';
+import { extendHistory, heapVersionContents, stdoutAt, inputPrompt } from './history.js';
 
 function trace(steps, chunks = []) {
     return {
@@ -55,4 +55,22 @@ test('a zero write stays touched on later steps but not before it or after Reset
     assert.deepEqual([...touchedRegistersAt(history, 3)], [0, 1]);
     assert.deepEqual([...touchedRegistersAt(history, 1)], [0]);
     assert.deepEqual([...touchedRegistersAt(null, 0)], []);
+});
+
+test('a history with no executed step is replaced by its continuation', () => {
+    // A program can wait for input before its first instruction; its first
+    // state is only known once the input arrives.
+    const waiting = trace([0]);
+    const continued = trace([5, 6], ['41']);
+    assert.equal(extendHistory(waiting, continued), continued);
+});
+
+test('heap versions expand runs of a repeated chunk', () => {
+    const heap = {
+        chunks: ['00', 'ff', 'ab'],
+        versions: [{ chunks: [2, [0, 3], 1] }, { chunks: [1, 2] }],
+    };
+    assert.equal(heapVersionContents(heap, 0), 'ab000000ff');
+    assert.equal(heapVersionContents(heap, 1), 'ffab');
+    assert.equal(heapVersionContents(heap, 0), 'ab000000ff');
 });

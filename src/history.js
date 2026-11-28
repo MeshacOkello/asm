@@ -7,6 +7,10 @@ function requireSamePrefix(previous, next, label) {
 }
 
 export function extendHistory(previous, next) {
+    // Before any instruction ran there is nothing recorded to keep: a program
+    // can wait for input before its first instruction, and that first state
+    // is only known once the input arrives.
+    if (previous.register_states.length === 1) return next;
     const merged = { ...next };
     for (const [key, value] of Object.entries(previous)) {
         if (Array.isArray(value)) merged[key] = requireSamePrefix(value, next[key], key);
@@ -75,4 +79,26 @@ export function touchedRegistersAt(history, step) {
         registerActivity.set(history, timeline);
     }
     return timeline[step];
+}
+
+// The hex contents of one heap allocation version. A run of a repeated chunk
+// is sent as [chunk, count], so a large allocation that is mostly zeros stays
+// small; contents are cached per trace, since each is used on many steps.
+const heapContents = new WeakMap();
+
+export function heapVersionContents(heapAllocations, id) {
+    let cache = heapContents.get(heapAllocations);
+    if (!cache) {
+        cache = new Map();
+        heapContents.set(heapAllocations, cache);
+    }
+    let contents = cache.get(id);
+    if (contents === undefined) {
+        const { versions, chunks } = heapAllocations;
+        contents = versions[id].chunks
+            .map((entry) => (Array.isArray(entry) ? chunks[entry[0]].repeat(entry[1]) : chunks[entry]))
+            .join("");
+        cache.set(id, contents);
+    }
+    return contents;
 }

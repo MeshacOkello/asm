@@ -7,7 +7,7 @@ import Section from "./Section";
 import { useState, useEffect, useRef, useCallback, useImperativeHandle } from "react";
 import StdOut from "./StdOut";
 import StdIn from "./StdIn";
-import { extendHistory, stdoutAt, inputPrompt, touchedRegistersAt } from "../history";
+import { extendHistory, heapVersionContents, stdoutAt, inputPrompt, touchedRegistersAt } from "../history";
 import { DEFAULT_RUN_DELAY, runDelayFrom } from "../runSpeed";
 import ErrorMessage from "./ErrorMessage";
 import { fromClient, fromResponse, fromTransport } from "../errors";
@@ -91,12 +91,11 @@ export default function AssemblyVisualizer({ ref, active = true, formats, theme 
     );
 
     const heapAllocations = history?.heap_states?.[stepIndex]?.map((allocationId) => {
-        const { versions, chunks } = history.heap_allocations;
-        const allocation = versions[allocationId];
+        const allocation = history.heap_allocations.versions[allocationId];
         return {
             address: allocation.address,
             size: allocation.size,
-            contents: allocation.chunks.map((chunkId) => chunks[chunkId]).join(""),
+            contents: heapVersionContents(history.heap_allocations, allocationId),
         };
     });
 
@@ -555,7 +554,7 @@ export default function AssemblyVisualizer({ ref, active = true, formats, theme 
                             <ErrorMessage error={fromResponse(history.status)} formats={formats} />
                         )}
                         {pending && <>
-                            <span>Pending {pending.function} on line {pending.line}.</span>
+                            <span>Pending {pending.function}{pending.line != null && <> on line {pending.line}</>}.</span>
                             <button ref={inputButton} disabled={busy} onClick={() => {
                                 setDismissedInput(null);
                                 setInputError(null);

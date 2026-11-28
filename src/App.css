@@ -908,6 +908,18 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
+/* A large allocation scrolls inside its frame; only visible rows exist. */
+.heap-contents-scroll {
+  display: block;
+  height: 320px;
+  overflow: auto;
+}
+
+.heap-contents-scroll .virtual-row > .memory-cell {
+  flex: 1;
+  min-width: 0;
+}
+
 .heap-values {
   overflow: hidden;
   text-overflow: ellipsis;

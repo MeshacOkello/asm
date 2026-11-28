@@ -5,6 +5,8 @@
 // records, read at step `step` (before the instruction) and `step + 1`
 // (after it).
 
+import { heapVersionContents } from "./history.js";
+
 export const SP = 31;
 export const PC = 32;
 export const NZCV = 33;
@@ -160,11 +162,11 @@ function hexByte(contents, offset) {
 }
 
 function heapAllocations(history, step) {
-    const { versions = [], chunks = [] } = history.heap_allocations ?? {};
+    const { versions = [] } = history.heap_allocations ?? {};
     return (history.heap_states?.[step] ?? []).map((id) => ({
         address: versions[id].address,
         size: versions[id].size,
-        contents: versions[id].chunks.map((chunk) => chunks[chunk]).join(""),
+        contents: heapVersionContents(history.heap_allocations, id),
     }));
 }
 
