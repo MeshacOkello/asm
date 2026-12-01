@@ -20,6 +20,10 @@ WORKDIR /app
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend backend
+# Grade every reference solution against all of its tests now, so a broken
+# problem fails the build, and ship current reference totals: the server then
+# grades nothing at startup (see backend/reference_totals.py).
+RUN cd backend && python -B reference_totals.py
 COPY --from=frontend /app/dist dist
 ENV PORT=8000 FRONTEND_DIST=/app/dist PYTHONUNBUFFERED=1
 # One worker: submissions are judged on a thread inside it, one at a time.
