@@ -8,6 +8,7 @@ from flask import Blueprint, jsonify
 import errors
 import grader
 import problems as problem_files
+import reference_totals as reference_cache
 import scoring
 from assembly_worker import ASSEMBLY_TIMEOUT, GradingTimeout, grade_in_worker, timeout_error
 from responses import bad_request, error_response, parse_body, read_code
@@ -18,8 +19,9 @@ bp = Blueprint('challenges', __name__)
 #
 # Problems live in backend/problems/ and are validated here, at startup: a
 # malformed problem, or a reference solution that fails its own tests, stops
-# the backend with a ProblemError naming the file. Reference totals are
-# computed once and shown next to every accepted submission.
+# the backend with a ProblemError naming the file. Reference totals are shown
+# next to every accepted submission; reference_totals.py keeps them in a file
+# so that only problems changed since it was written are graded at startup.
 
 FAILURE_LABELS = {
     grader.WRONG_ANSWER: 'Wrong answer',
@@ -47,17 +49,12 @@ def run_tests(problem, source, tests):
 
 
 def reference_totals(problems):
-    """Run each reference solution once; it must pass every one of its tests."""
-    totals = {}
-    for slug, problem in problems.items():
-        results = run_tests(problem, problem['reference'], problem['tests'])
-        for result in results:
-            if not result['passed']:
-                raise problem_files.ProblemError(
-                    f'{problem_files.PROBLEMS_DIR / slug / "reference.s"}: the reference '
-                    f'solution fails test "{result["id"]}" ({result["kind"]}: {result["message"]})')
-        totals[slug] = scoring.totals(results)
-    return totals
+    """Each reference's totals, from reference_totals.json where it is current.
+
+    Any problem whose cached entry is missing or stale is graded now, and its
+    reference must pass every one of its tests, as at every startup before.
+    """
+    return reference_cache.load_or_grade(problems, run_tests)
 
 
 def describe_result(problem, value):

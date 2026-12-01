@@ -298,8 +298,9 @@ class ProfileTests(unittest.TestCase):
         testing.submit(self.client, 'recursive-factorial', FACT['starter'])
         data = self.client.get('/api/profile?tz=UTC').get_json()
         self.assertEqual((data['solved'], data['total']), (1, len(PROBLEMS)))
-        self.assertEqual(data['by_difficulty']['easy'], {'solved': 1, 'total': 3})
-        self.assertEqual(data['by_difficulty']['medium'], {'solved': 0, 'total': 3})
+        count = lambda level: sum(p['difficulty'] == level for p in PROBLEMS.values())
+        self.assertEqual(data['by_difficulty']['easy'], {'solved': 1, 'total': count('easy')})
+        self.assertEqual(data['by_difficulty']['medium'], {'solved': 0, 'total': count('medium')})
         self.assertEqual([(p['slug'], p['attempts']) for p in data['attempted_unsolved']],
                          [('recursive-factorial', 2)])
         self.assertEqual([r['slug'] for r in data['recent']],

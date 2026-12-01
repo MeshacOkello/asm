@@ -10,12 +10,15 @@ import testing  # noqa: F401 - isolates the database before app is imported
 import assembly_worker
 import grader
 import problems
+import reference_totals
 import scoring
 from app import EXECUTION_LIMIT, PROBLEMS, REFERENCE_TOTALS, app
 from assembler import assemble_program
 from simulator import run_for_grading, run_program
 
 SEEDS = problems.PROBLEMS_DIR
+ORIGINAL = {'absolute-value', 'array-max', 'recursive-factorial', 'string-length',
+            'sum-input', 'sum-to-n'}
 
 
 def function_problem(name, args, returns='long', **limits):
@@ -95,7 +98,7 @@ class ProblemFileTests(unittest.TestCase):
 
     def test_seed_problems_load_in_difficulty_order(self):
         loaded = problems.load_problems()
-        self.assertEqual(len(loaded), 6)
+        self.assertEqual(len(loaded), 106)
         order = [problem['difficulty'] for problem in loaded.values()]
         self.assertEqual(order, sorted(order, key=problems.DIFFICULTIES.index))
         for problem in loaded.values():
@@ -107,6 +110,19 @@ class ProblemFileTests(unittest.TestCase):
             hidden = [test for test in problem['tests'] if not test['visible']]
             self.assertGreaterEqual(len(visible), 3, slug)
             self.assertGreaterEqual(len(hidden), 5, slug)
+
+    def test_generated_problems_have_large_suites(self):
+        # The six original problems predate this rule; every other one has five
+        # visible examples, at least 45 hidden tests and 50 distinct inputs.
+        for slug, problem in problems.load_problems().items():
+            if slug in ORIGINAL:
+                continue
+            with self.subTest(slug):
+                visible = [test for test in problem['tests'] if test['visible']]
+                distinct = {json.dumps(test['input'], sort_keys=True) for test in problem['tests']}
+                self.assertEqual(len(visible), 5)
+                self.assertGreaterEqual(len(problem['tests']) - len(visible), 45)
+                self.assertGreaterEqual(len(distinct), 50)
 
     def test_a_valid_copy_loads(self):
         self.assertEqual(sorted(problems.load_problems(self.root)), ['array-max', 'sum-input'])
@@ -216,6 +232,77 @@ class SeedReferenceTests(unittest.TestCase):
         self.assertEqual(set(REFERENCE_TOTALS), set(PROBLEMS))
         for totals in REFERENCE_TOTALS.values():
             self.assertGreater(totals['instructions'], 0)
+
+
+class ReferenceCacheTests(unittest.TestCase):
+    """reference_totals.json spares the grading of unchanged references at startup."""
+
+    def setUp(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        self.path = folder / 'reference_totals.json'
+        self.problems = {slug: PROBLEMS[slug] for slug in ('sum-to-n', 'array-max')}
+        self.graded = []
+
+    def run_tests(self, problem, source, tests):
+        self.graded.append(problem['slug'])
+        return grader.grade(problem, source, tests)
+
+    def write(self, problems=None):
+        problems = problems or self.problems
+        totals = reference_totals.grade_all(problems, grader.grade)
+        reference_totals.write_cache(problems, totals, self.path)
+        return totals
+
+    def test_the_shipped_file_covers_every_problem(self):
+        self.assertEqual(set(reference_totals.cached_totals(PROBLEMS)), set(PROBLEMS))
+        self.assertEqual(reference_totals.cached_totals(PROBLEMS), REFERENCE_TOTALS)
+
+    def test_current_entries_are_used_without_grading(self):
+        expected = self.write()
+        totals = reference_totals.load_or_grade(self.problems, self.run_tests, self.path)
+        self.assertEqual(totals, expected)
+        self.assertEqual(self.graded, [])
+
+    def test_missing_file_grades_everything(self):
+        totals = reference_totals.load_or_grade(self.problems, self.run_tests, self.path)
+        self.assertEqual(sorted(self.graded), sorted(self.problems))
+        self.assertEqual(totals, reference_totals.grade_all(self.problems, grader.grade))
+
+    def test_a_changed_test_or_reference_is_regraded(self):
+        self.write()
+        changed = dict(self.problems)
+        problem = dict(changed['sum-to-n'])
+        problem['tests'] = problem['tests'][:-1]
+        changed['sum-to-n'] = problem
+        reference_totals.load_or_grade(changed, self.run_tests, self.path)
+        self.assertEqual(self.graded, ['sum-to-n'])
+
+        self.graded.clear()
+        problem = dict(self.problems['array-max'])
+        problem['reference'] = problem['reference'] + '\n'
+        reference_totals.load_or_grade({'array-max': problem}, self.run_tests, self.path)
+        self.assertEqual(self.graded, ['array-max'])
+
+    def test_a_changed_grader_invalidates_every_entry(self):
+        self.write()
+        engine = reference_totals.engine_fingerprint()
+        original = reference_totals.engine_fingerprint
+        reference_totals.engine_fingerprint = lambda: engine + 'changed'
+        self.addCleanup(setattr, reference_totals, 'engine_fingerprint', original)
+        self.assertEqual(reference_totals.cached_totals(self.problems, self.path), {})
+
+    def test_a_stale_failing_reference_still_stops_the_backend(self):
+        self.write()
+        broken = dict(self.problems['sum-to-n'])
+        broken['reference'] = PROBLEMS['sum-to-n']['starter']
+        with self.assertRaises(problems.ProblemError) as caught:
+            reference_totals.load_or_grade({'sum-to-n': broken}, self.run_tests, self.path)
+        self.assertIn('reference.s', str(caught.exception))
+
+    def test_an_unreadable_file_is_ignored(self):
+        self.path.write_text('{not json')
+        self.assertEqual(reference_totals.cached_totals(self.problems, self.path), {})
 
 
 class IoTestKindTests(unittest.TestCase):
