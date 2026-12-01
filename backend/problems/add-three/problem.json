@@ -1,0 +1,32 @@
+{
+  "title": "Add Three Numbers",
+  "slug": "add-three",
+  "difficulty": "easy",
+  "tags": [
+    "arithmetic"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "addThree",
+    "signature": "long addThree(long a, long b, long c)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      },
+      {
+        "name": "c",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

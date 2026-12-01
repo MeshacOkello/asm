@@ -1,0 +1,29 @@
+{
+  "title": "Common Prefix Length",
+  "slug": "common-prefix",
+  "difficulty": "easy",
+  "tags": [
+    "strings",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 2000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "commonPrefixLength",
+    "signature": "long commonPrefixLength(const char *a, const char *b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "char*"
+      },
+      {
+        "name": "b",
+        "type": "char*"
+      }
+    ],
+    "returns": "long"
+  }
+}

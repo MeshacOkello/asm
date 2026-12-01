@@ -1,0 +1,30 @@
+{
+  "title": "Transpose a Matrix",
+  "slug": "transpose-matrix",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "in-place",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 5500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "transpose",
+    "signature": "void transpose(long *matrix, long n)",
+    "args": [
+      {
+        "name": "matrix",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

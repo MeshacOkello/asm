@@ -1,0 +1,36 @@
+{
+  "title": "Value of a Quadratic",
+  "slug": "quadratic-value",
+  "difficulty": "easy",
+  "tags": [
+    "arithmetic"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "quadratic",
+    "signature": "long quadratic(long a, long b, long c, long x)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      },
+      {
+        "name": "c",
+        "type": "long"
+      },
+      {
+        "name": "x",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

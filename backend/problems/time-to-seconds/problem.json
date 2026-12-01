@@ -1,0 +1,36 @@
+{
+  "title": "Time in Seconds",
+  "slug": "time-to-seconds",
+  "difficulty": "easy",
+  "tags": [
+    "arithmetic"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "toSeconds",
+    "signature": "long toSeconds(long days, long hours, long minutes, long seconds)",
+    "args": [
+      {
+        "name": "days",
+        "type": "long"
+      },
+      {
+        "name": "hours",
+        "type": "long"
+      },
+      {
+        "name": "minutes",
+        "type": "long"
+      },
+      {
+        "name": "seconds",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

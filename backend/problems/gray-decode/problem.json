@@ -1,0 +1,25 @@
+{
+  "title": "Decode a Gray Code",
+  "slug": "gray-decode",
+  "difficulty": "medium",
+  "tags": [
+    "bit-manipulation",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "fromGray",
+    "signature": "long fromGray(long g)",
+    "args": [
+      {
+        "name": "g",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Anagrams",
+  "slug": "anagram-check",
+  "difficulty": "hard",
+  "tags": [
+    "strings",
+    "stack-frames",
+    "arrays"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "isAnagram",
+    "signature": "int isAnagram(const char *a, const char *b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "char*"
+      },
+      {
+        "name": "b",
+        "type": "char*"
+      }
+    ],
+    "returns": "int"
+  }
+}

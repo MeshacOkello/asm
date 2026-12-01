@@ -1,0 +1,29 @@
+{
+  "title": "Ends With",
+  "slug": "ends-with",
+  "difficulty": "medium",
+  "tags": [
+    "strings",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 2000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "endsWith",
+    "signature": "int endsWith(const char *s, const char *suffix)",
+    "args": [
+      {
+        "name": "s",
+        "type": "char*"
+      },
+      {
+        "name": "suffix",
+        "type": "char*"
+      }
+    ],
+    "returns": "int"
+  }
+}

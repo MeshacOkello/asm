@@ -1,0 +1,24 @@
+{
+  "title": "Power of Two?",
+  "slug": "power-of-two",
+  "difficulty": "easy",
+  "tags": [
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "isPowerOfTwo",
+    "signature": "int isPowerOfTwo(long x)",
+    "args": [
+      {
+        "name": "x",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

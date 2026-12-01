@@ -1,0 +1,28 @@
+{
+  "title": "Rotate Left",
+  "slug": "rotate-left",
+  "difficulty": "easy",
+  "tags": [
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "rotateLeft",
+    "signature": "long rotateLeft(long x, long n)",
+    "args": [
+      {
+        "name": "x",
+        "type": "long"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

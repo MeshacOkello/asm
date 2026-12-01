@@ -1,0 +1,32 @@
+{
+  "title": "Kind of Triangle",
+  "slug": "triangle-kind",
+  "difficulty": "medium",
+  "tags": [
+    "comparisons"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "triangleKind",
+    "signature": "long triangleKind(long a, long b, long c)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      },
+      {
+        "name": "c",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

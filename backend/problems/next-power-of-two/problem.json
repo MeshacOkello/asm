@@ -1,0 +1,24 @@
+{
+  "title": "Next Power of Two",
+  "slug": "next-power-of-two",
+  "difficulty": "easy",
+  "tags": [
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "nextPowerOfTwo",
+    "signature": "long nextPowerOfTwo(long n)",
+    "args": [
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

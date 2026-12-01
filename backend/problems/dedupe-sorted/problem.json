@@ -1,0 +1,29 @@
+{
+  "title": "Remove Duplicates from a Sorted Array",
+  "slug": "dedupe-sorted",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "in-place"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 8000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "dedupeSorted",
+    "signature": "long dedupeSorted(long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

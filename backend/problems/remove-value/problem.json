@@ -1,0 +1,33 @@
+{
+  "title": "Remove a Value",
+  "slug": "remove-value",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "in-place"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 7500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "removeValue",
+    "signature": "long removeValue(long *arr, long n, long value)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "value",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

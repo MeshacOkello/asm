@@ -1,0 +1,34 @@
+{
+  "title": "Depth of a Binary Tree",
+  "slug": "tree-depth",
+  "difficulty": "hard",
+  "tags": [
+    "recursion",
+    "arrays",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 4500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "treeDepth",
+    "signature": "long treeDepth(const long *left, const long *right, long node)",
+    "args": [
+      {
+        "name": "left",
+        "type": "long[]"
+      },
+      {
+        "name": "right",
+        "type": "long[]"
+      },
+      {
+        "name": "node",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

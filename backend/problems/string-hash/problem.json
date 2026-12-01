@@ -1,0 +1,25 @@
+{
+  "title": "String Hash",
+  "slug": "string-hash",
+  "difficulty": "easy",
+  "tags": [
+    "strings",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "stringHash",
+    "signature": "long stringHash(const char *s)",
+    "args": [
+      {
+        "name": "s",
+        "type": "char*"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Round Up to a Multiple",
+  "slug": "round-up-to-multiple",
+  "difficulty": "easy",
+  "tags": [
+    "arithmetic",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "roundUp",
+    "signature": "long roundUp(long n, long m)",
+    "args": [
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "m",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

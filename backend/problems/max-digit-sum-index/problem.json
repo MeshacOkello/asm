@@ -1,0 +1,30 @@
+{
+  "title": "Largest Digit Sum",
+  "slug": "max-digit-sum-index",
+  "difficulty": "medium",
+  "tags": [
+    "helper-functions",
+    "arrays",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 9500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "maxDigitSumIndex",
+    "signature": "long maxDigitSumIndex(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

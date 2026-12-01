@@ -1,0 +1,25 @@
+{
+  "title": "Clamp to a Byte",
+  "slug": "clamp-to-byte",
+  "difficulty": "easy",
+  "tags": [
+    "comparisons",
+    "int"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "clampToByte",
+    "signature": "int clampToByte(int x)",
+    "args": [
+      {
+        "name": "x",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

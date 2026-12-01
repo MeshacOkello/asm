@@ -1,0 +1,25 @@
+{
+  "title": "Count Words",
+  "slug": "count-words",
+  "difficulty": "medium",
+  "tags": [
+    "strings",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "countWords",
+    "signature": "long countWords(const char *s)",
+    "args": [
+      {
+        "name": "s",
+        "type": "char*"
+      }
+    ],
+    "returns": "long"
+  }
+}

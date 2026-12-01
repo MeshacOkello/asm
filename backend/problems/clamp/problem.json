@@ -1,0 +1,32 @@
+{
+  "title": "Clamp to a Range",
+  "slug": "clamp",
+  "difficulty": "easy",
+  "tags": [
+    "comparisons"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "clamp",
+    "signature": "long clamp(long x, long lo, long hi)",
+    "args": [
+      {
+        "name": "x",
+        "type": "long"
+      },
+      {
+        "name": "lo",
+        "type": "long"
+      },
+      {
+        "name": "hi",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

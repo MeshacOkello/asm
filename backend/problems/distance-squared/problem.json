@@ -1,0 +1,38 @@
+{
+  "title": "Squared Distance",
+  "slug": "distance-squared",
+  "difficulty": "easy",
+  "tags": [
+    "helper-functions",
+    "arithmetic",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "distanceSquared",
+    "signature": "long distanceSquared(long x1, long y1, long x2, long y2)",
+    "args": [
+      {
+        "name": "x1",
+        "type": "long"
+      },
+      {
+        "name": "y1",
+        "type": "long"
+      },
+      {
+        "name": "x2",
+        "type": "long"
+      },
+      {
+        "name": "y2",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

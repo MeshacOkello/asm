@@ -1,0 +1,29 @@
+{
+  "title": "Greatest Common Divisor",
+  "slug": "gcd",
+  "difficulty": "easy",
+  "tags": [
+    "loops",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 2500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "gcd",
+    "signature": "long gcd(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

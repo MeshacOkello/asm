@@ -1,0 +1,32 @@
+{
+  "title": "Median of Three",
+  "slug": "median-of-three",
+  "difficulty": "medium",
+  "tags": [
+    "comparisons"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "median3",
+    "signature": "long median3(long a, long b, long c)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      },
+      {
+        "name": "c",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

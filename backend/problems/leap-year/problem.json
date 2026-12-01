@@ -1,0 +1,25 @@
+{
+  "title": "Leap Year",
+  "slug": "leap-year",
+  "difficulty": "easy",
+  "tags": [
+    "comparisons",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "isLeapYear",
+    "signature": "int isLeapYear(long year)",
+    "args": [
+      {
+        "name": "year",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

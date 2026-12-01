@@ -1,0 +1,30 @@
+{
+  "title": "Is It Sorted?",
+  "slug": "is-sorted",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "loops",
+    "comparisons"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 7500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "isSorted",
+    "signature": "int isSorted(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Days in a Month",
+  "slug": "days-in-month",
+  "difficulty": "medium",
+  "tags": [
+    "comparisons",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "daysInMonth",
+    "signature": "long daysInMonth(long month, long year)",
+    "args": [
+      {
+        "name": "month",
+        "type": "long"
+      },
+      {
+        "name": "year",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

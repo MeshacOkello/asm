@@ -1,0 +1,25 @@
+{
+  "title": "Sum of Digits",
+  "slug": "digit-sum",
+  "difficulty": "easy",
+  "tags": [
+    "loops",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "digitSum",
+    "signature": "long digitSum(long n)",
+    "args": [
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

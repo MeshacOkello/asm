@@ -1,0 +1,25 @@
+{
+  "title": "Celsius to Fahrenheit",
+  "slug": "celsius-to-fahrenheit",
+  "difficulty": "easy",
+  "tags": [
+    "arithmetic",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "celsiusToFahrenheit",
+    "signature": "long celsiusToFahrenheit(long c)",
+    "args": [
+      {
+        "name": "c",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

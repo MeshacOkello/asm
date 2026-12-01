@@ -1,0 +1,41 @@
+{
+  "title": "Merge Two Sorted Arrays",
+  "slug": "merge-sorted",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 8500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "mergeSorted",
+    "signature": "void mergeSorted(const long *a, long na, const long *b, long nb, long *out)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long[]"
+      },
+      {
+        "name": "na",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long[]"
+      },
+      {
+        "name": "nb",
+        "type": "long"
+      },
+      {
+        "name": "out",
+        "type": "long[]"
+      }
+    ],
+    "returns": "void"
+  }
+}

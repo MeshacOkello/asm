@@ -1,0 +1,25 @@
+{
+  "title": "Sign of a Number",
+  "slug": "sign-of",
+  "difficulty": "easy",
+  "tags": [
+    "comparisons",
+    "flags"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "signOf",
+    "signature": "long signOf(long n)",
+    "args": [
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

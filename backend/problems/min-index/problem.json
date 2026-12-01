@@ -1,0 +1,29 @@
+{
+  "title": "Index of the Minimum",
+  "slug": "min-index",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 6000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "minIndex",
+    "signature": "long minIndex(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

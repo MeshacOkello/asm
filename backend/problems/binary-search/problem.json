@@ -1,0 +1,33 @@
+{
+  "title": "Binary Search",
+  "slug": "binary-search",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "binary-search"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "binarySearch",
+    "signature": "long binarySearch(const long *arr, long n, long value)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "value",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

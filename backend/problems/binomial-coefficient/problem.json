@@ -1,0 +1,29 @@
+{
+  "title": "Binomial Coefficient",
+  "slug": "binomial-coefficient",
+  "difficulty": "medium",
+  "tags": [
+    "loops",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "choose",
+    "signature": "long choose(long n, long k)",
+    "args": [
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

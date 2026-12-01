@@ -1,0 +1,30 @@
+{
+  "title": "GCD of an Array",
+  "slug": "array-gcd",
+  "difficulty": "medium",
+  "tags": [
+    "helper-functions",
+    "arrays",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 9500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "arrayGcd",
+    "signature": "long arrayGcd(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

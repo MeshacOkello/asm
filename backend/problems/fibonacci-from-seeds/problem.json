@@ -1,0 +1,33 @@
+{
+  "title": "Fibonacci from Any Start",
+  "slug": "fibonacci-from-seeds",
+  "difficulty": "medium",
+  "tags": [
+    "recursion",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "fibFrom",
+    "signature": "long fibFrom(long a, long b, long n)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

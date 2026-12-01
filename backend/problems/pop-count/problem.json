@@ -1,0 +1,25 @@
+{
+  "title": "Count the 1 Bits",
+  "slug": "pop-count",
+  "difficulty": "easy",
+  "tags": [
+    "bit-manipulation",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "popCount",
+    "signature": "long popCount(long x)",
+    "args": [
+      {
+        "name": "x",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Floor of log\u2082",
+  "slug": "floor-log2",
+  "difficulty": "easy",
+  "tags": [
+    "bit-manipulation",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "floorLog2",
+    "signature": "long floorLog2(long n)",
+    "args": [
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

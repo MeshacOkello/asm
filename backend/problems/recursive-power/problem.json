@@ -1,0 +1,29 @@
+{
+  "title": "Fast Power, Recursively",
+  "slug": "recursive-power",
+  "difficulty": "medium",
+  "tags": [
+    "recursion",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 3000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "powerRecursive",
+    "signature": "long powerRecursive(long base, long exp)",
+    "args": [
+      {
+        "name": "base",
+        "type": "long"
+      },
+      {
+        "name": "exp",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

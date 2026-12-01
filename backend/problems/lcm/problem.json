@@ -1,0 +1,30 @@
+{
+  "title": "Least Common Multiple",
+  "slug": "lcm",
+  "difficulty": "medium",
+  "tags": [
+    "helper-functions",
+    "division",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "lcm",
+    "signature": "long lcm(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

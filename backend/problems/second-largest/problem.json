@@ -1,0 +1,30 @@
+{
+  "title": "Second Largest",
+  "slug": "second-largest",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "loops",
+    "comparisons"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 6000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "secondLargest",
+    "signature": "long secondLargest(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Longest Run",
+  "slug": "longest-run",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 9000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "longestRun",
+    "signature": "long longestRun(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

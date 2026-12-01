@@ -1,0 +1,29 @@
+{
+  "title": "Lattice Paths",
+  "slug": "lattice-paths",
+  "difficulty": "medium",
+  "tags": [
+    "recursion",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "latticePaths",
+    "signature": "long latticePaths(long rows, long cols)",
+    "args": [
+      {
+        "name": "rows",
+        "type": "long"
+      },
+      {
+        "name": "cols",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

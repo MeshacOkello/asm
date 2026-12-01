@@ -1,0 +1,29 @@
+{
+  "title": "Majority Element",
+  "slug": "majority-element",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 8000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "majorityElement",
+    "signature": "long majorityElement(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

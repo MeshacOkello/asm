@@ -1,0 +1,30 @@
+{
+  "title": "Alternating Sum, Recursively",
+  "slug": "alternating-sum",
+  "difficulty": "medium",
+  "tags": [
+    "recursion",
+    "arrays",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 3000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "alternatingSum",
+    "signature": "long alternatingSum(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Subset Sum",
+  "slug": "subset-sum",
+  "difficulty": "hard",
+  "tags": [
+    "recursion",
+    "arrays",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "subsetSum",
+    "signature": "int subsetSum(const long *arr, long n, long target)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "target",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

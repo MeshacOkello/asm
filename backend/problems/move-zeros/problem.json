@@ -1,0 +1,29 @@
+{
+  "title": "Move Zeros to the End",
+  "slug": "move-zeros",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "in-place"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 8000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "moveZerosToEnd",
+    "signature": "void moveZerosToEnd(long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

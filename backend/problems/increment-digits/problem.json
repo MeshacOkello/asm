@@ -1,0 +1,30 @@
+{
+  "title": "Add One to a Decimal Number",
+  "slug": "increment-digits",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "in-place",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 2000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "incrementDigits",
+    "signature": "long incrementDigits(long *digits, long n)",
+    "args": [
+      {
+        "name": "digits",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

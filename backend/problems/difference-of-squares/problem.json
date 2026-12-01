@@ -1,0 +1,28 @@
+{
+  "title": "Difference of Squares",
+  "slug": "difference-of-squares",
+  "difficulty": "easy",
+  "tags": [
+    "arithmetic"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "squareDiff",
+    "signature": "long squareDiff(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

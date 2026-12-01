@@ -1,0 +1,29 @@
+{
+  "title": "Reverse an Array",
+  "slug": "reverse-array",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "in-place"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 4000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "reverseArray",
+    "signature": "void reverseArray(long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

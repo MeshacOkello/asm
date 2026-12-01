@@ -1,0 +1,29 @@
+{
+  "title": "Overflow-Safe Average",
+  "slug": "overflow-safe-average",
+  "difficulty": "medium",
+  "tags": [
+    "arithmetic",
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "average",
+    "signature": "long average(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

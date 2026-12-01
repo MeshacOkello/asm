@@ -1,0 +1,29 @@
+{
+  "title": "Remainder",
+  "slug": "truncated-remainder",
+  "difficulty": "easy",
+  "tags": [
+    "arithmetic",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "remainderOf",
+    "signature": "long remainderOf(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

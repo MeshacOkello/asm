@@ -1,0 +1,25 @@
+{
+  "title": "Valid C Identifier",
+  "slug": "valid-identifier",
+  "difficulty": "medium",
+  "tags": [
+    "strings",
+    "comparisons"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "isIdentifier",
+    "signature": "int isIdentifier(const char *s)",
+    "args": [
+      {
+        "name": "s",
+        "type": "char*"
+      }
+    ],
+    "returns": "int"
+  }
+}

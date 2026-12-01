@@ -1,0 +1,29 @@
+{
+  "title": "Three-Way Compare",
+  "slug": "three-way-compare",
+  "difficulty": "easy",
+  "tags": [
+    "comparisons",
+    "flags"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "compareLongs",
+    "signature": "int compareLongs(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

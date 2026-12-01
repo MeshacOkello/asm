@@ -1,0 +1,25 @@
+{
+  "title": "Balanced Brackets",
+  "slug": "balanced-brackets",
+  "difficulty": "hard",
+  "tags": [
+    "strings",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "isBalanced",
+    "signature": "int isBalanced(const char *s)",
+    "args": [
+      {
+        "name": "s",
+        "type": "char*"
+      }
+    ],
+    "returns": "int"
+  }
+}

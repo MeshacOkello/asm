@@ -1,0 +1,32 @@
+{
+  "title": "Extract a Bit Field",
+  "slug": "extract-bit-field",
+  "difficulty": "medium",
+  "tags": [
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "extractBits",
+    "signature": "long extractBits(long x, long pos, long len)",
+    "args": [
+      {
+        "name": "x",
+        "type": "long"
+      },
+      {
+        "name": "pos",
+        "type": "long"
+      },
+      {
+        "name": "len",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

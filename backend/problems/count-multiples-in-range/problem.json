@@ -1,0 +1,33 @@
+{
+  "title": "Multiples in a Range",
+  "slug": "count-multiples-in-range",
+  "difficulty": "medium",
+  "tags": [
+    "loops",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "countMultiples",
+    "signature": "long countMultiples(long lo, long hi, long k)",
+    "args": [
+      {
+        "name": "lo",
+        "type": "long"
+      },
+      {
+        "name": "hi",
+        "type": "long"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

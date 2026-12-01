@@ -1,0 +1,29 @@
+{
+  "title": "Sum of an Array",
+  "slug": "array-sum",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 5500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "arraySum",
+    "signature": "long arraySum(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

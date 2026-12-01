@@ -1,0 +1,37 @@
+{
+  "title": "Histogram",
+  "slug": "histogram",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 7000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "histogram",
+    "signature": "void histogram(const long *data, long n, long *counts, long k)",
+    "args": [
+      {
+        "name": "data",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "counts",
+        "type": "long[]"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

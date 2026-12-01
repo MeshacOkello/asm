@@ -1,0 +1,33 @@
+{
+  "title": "Dot Product",
+  "slug": "dot-product",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 6500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "dotProduct",
+    "signature": "long dotProduct(const long *a, const long *b, long n)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long[]"
+      },
+      {
+        "name": "b",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

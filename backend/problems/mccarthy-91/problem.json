@@ -1,0 +1,25 @@
+{
+  "title": "McCarthy 91",
+  "slug": "mccarthy-91",
+  "difficulty": "medium",
+  "tags": [
+    "recursion",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 8000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "mc91",
+    "signature": "long mc91(long n)",
+    "args": [
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

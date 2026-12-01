@@ -1,0 +1,29 @@
+{
+  "title": "Detect Signed Overflow",
+  "slug": "add-overflows",
+  "difficulty": "medium",
+  "tags": [
+    "comparisons",
+    "flags"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "addOverflows",
+    "signature": "int addOverflows(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

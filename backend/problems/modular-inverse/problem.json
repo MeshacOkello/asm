@@ -1,0 +1,30 @@
+{
+  "title": "Modular Inverse",
+  "slug": "modular-inverse",
+  "difficulty": "hard",
+  "tags": [
+    "recursion",
+    "helper-functions",
+    "division"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 3000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "modInverse",
+    "signature": "long modInverse(long a, long m)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "m",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

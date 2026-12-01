@@ -1,0 +1,33 @@
+{
+  "title": "Scale an Array",
+  "slug": "scale-array",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "in-place"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 6500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "scaleArray",
+    "signature": "void scaleArray(long *arr, long n, long factor)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "factor",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

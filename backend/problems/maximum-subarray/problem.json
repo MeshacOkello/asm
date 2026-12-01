@@ -1,0 +1,29 @@
+{
+  "title": "Maximum Subarray Sum",
+  "slug": "maximum-subarray",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 6500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "maxSubarraySum",
+    "signature": "long maxSubarraySum(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

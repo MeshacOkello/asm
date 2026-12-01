@@ -1,0 +1,46 @@
+{
+  "title": "Flood Fill",
+  "slug": "flood-fill",
+  "difficulty": "hard",
+  "tags": [
+    "recursion",
+    "arrays",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 7500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "floodFill",
+    "signature": "void floodFill(long *grid, long rows, long cols, long row, long col, long color)",
+    "args": [
+      {
+        "name": "grid",
+        "type": "long[]"
+      },
+      {
+        "name": "rows",
+        "type": "long"
+      },
+      {
+        "name": "cols",
+        "type": "long"
+      },
+      {
+        "name": "row",
+        "type": "long"
+      },
+      {
+        "name": "col",
+        "type": "long"
+      },
+      {
+        "name": "color",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

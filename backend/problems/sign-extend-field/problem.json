@@ -1,0 +1,28 @@
+{
+  "title": "Sign-Extend",
+  "slug": "sign-extend-field",
+  "difficulty": "medium",
+  "tags": [
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "signExtend",
+    "signature": "long signExtend(long x, long bits)",
+    "args": [
+      {
+        "name": "x",
+        "type": "long"
+      },
+      {
+        "name": "bits",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

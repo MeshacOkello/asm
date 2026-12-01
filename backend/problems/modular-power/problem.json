@@ -1,0 +1,34 @@
+{
+  "title": "Modular Exponentiation",
+  "slug": "modular-power",
+  "difficulty": "medium",
+  "tags": [
+    "loops",
+    "division",
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 2500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "modPow",
+    "signature": "long modPow(long base, long exp, long mod)",
+    "args": [
+      {
+        "name": "base",
+        "type": "long"
+      },
+      {
+        "name": "exp",
+        "type": "long"
+      },
+      {
+        "name": "mod",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

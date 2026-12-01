@@ -1,0 +1,26 @@
+{
+  "title": "Parse an Integer",
+  "slug": "parse-integer",
+  "difficulty": "medium",
+  "tags": [
+    "strings",
+    "loops",
+    "arithmetic"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "parseInteger",
+    "signature": "long parseInteger(const char *s)",
+    "args": [
+      {
+        "name": "s",
+        "type": "char*"
+      }
+    ],
+    "returns": "long"
+  }
+}

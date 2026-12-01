@@ -1,0 +1,30 @@
+{
+  "title": "Stable Partition by Sign",
+  "slug": "partition-by-sign",
+  "difficulty": "hard",
+  "tags": [
+    "arrays",
+    "in-place",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 7500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "partitionBySign",
+    "signature": "void partitionBySign(long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

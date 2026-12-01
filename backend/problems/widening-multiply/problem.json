@@ -1,0 +1,29 @@
+{
+  "title": "Widening Multiply",
+  "slug": "widening-multiply",
+  "difficulty": "easy",
+  "tags": [
+    "arithmetic",
+    "int"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "widenMultiply",
+    "signature": "long widenMultiply(int a, int b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "int"
+      },
+      {
+        "name": "b",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

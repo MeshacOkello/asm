@@ -1,0 +1,30 @@
+{
+  "title": "Floor Division",
+  "slug": "floor-division",
+  "difficulty": "medium",
+  "tags": [
+    "arithmetic",
+    "division",
+    "comparisons"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "floorDiv",
+    "signature": "long floorDiv(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Palindromic Numbers in a Range",
+  "slug": "count-palindromes",
+  "difficulty": "medium",
+  "tags": [
+    "helper-functions",
+    "loops",
+    "stack-frames"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "countPalindromes",
+    "signature": "long countPalindromes(long lo, long hi)",
+    "args": [
+      {
+        "name": "lo",
+        "type": "long"
+      },
+      {
+        "name": "hi",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

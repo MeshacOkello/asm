@@ -1,0 +1,33 @@
+{
+  "title": "Pair with a Given Sum",
+  "slug": "pair-with-sum",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 8500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "hasPairSum",
+    "signature": "int hasPairSum(const long *arr, long n, long target)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "target",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

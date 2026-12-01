@@ -1,0 +1,29 @@
+{
+  "title": "Prefix Sums",
+  "slug": "prefix-sums",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "in-place"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 6500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "prefixSums",
+    "signature": "void prefixSums(long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

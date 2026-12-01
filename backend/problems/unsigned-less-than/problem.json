@@ -1,0 +1,29 @@
+{
+  "title": "Unsigned Less Than",
+  "slug": "unsigned-less-than",
+  "difficulty": "medium",
+  "tags": [
+    "comparisons",
+    "unsigned"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "unsignedLess",
+    "signature": "int unsignedLess(long a, long b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "long"
+      },
+      {
+        "name": "b",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Compare Strings",
+  "slug": "compare-strings",
+  "difficulty": "medium",
+  "tags": [
+    "strings",
+    "loops",
+    "comparisons"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "compareStrings",
+    "signature": "int compareStrings(const char *a, const char *b)",
+    "args": [
+      {
+        "name": "a",
+        "type": "char*"
+      },
+      {
+        "name": "b",
+        "type": "char*"
+      }
+    ],
+    "returns": "int"
+  }
+}

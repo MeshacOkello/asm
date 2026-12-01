@@ -1,0 +1,29 @@
+{
+  "title": "Interleave Bits",
+  "slug": "interleave-bits",
+  "difficulty": "hard",
+  "tags": [
+    "bit-manipulation",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 2000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "interleaveBits",
+    "signature": "long interleaveBits(long x, long y)",
+    "args": [
+      {
+        "name": "x",
+        "type": "long"
+      },
+      {
+        "name": "y",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

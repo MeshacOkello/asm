@@ -1,0 +1,34 @@
+{
+  "title": "Rotate an Array",
+  "slug": "rotate-right",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "in-place",
+    "helper-functions"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 3000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "rotateRight",
+    "signature": "void rotateRight(long *arr, long n, long k)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

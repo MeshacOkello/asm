@@ -1,0 +1,30 @@
+{
+  "title": "Sort an Array",
+  "slug": "insertion-sort",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "in-place",
+    "sorting"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "sortArray",
+    "signature": "void sortArray(long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "void"
+  }
+}

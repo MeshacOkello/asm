@@ -1,0 +1,24 @@
+{
+  "title": "Count Trailing Zeros",
+  "slug": "trailing-zeros",
+  "difficulty": "easy",
+  "tags": [
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "trailingZeros",
+    "signature": "long trailingZeros(long x)",
+    "args": [
+      {
+        "name": "x",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

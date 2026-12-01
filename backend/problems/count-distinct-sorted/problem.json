@@ -1,0 +1,29 @@
+{
+  "title": "Distinct Values in a Sorted Array",
+  "slug": "count-distinct-sorted",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 7500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "countDistinct",
+    "signature": "long countDistinct(const long *arr, long n)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

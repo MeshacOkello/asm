@@ -1,0 +1,33 @@
+{
+  "title": "Count Occurrences",
+  "slug": "count-value",
+  "difficulty": "easy",
+  "tags": [
+    "arrays",
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 5000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "countValue",
+    "signature": "long countValue(const long *arr, long n, long value)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "value",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

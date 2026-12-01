@@ -1,0 +1,26 @@
+{
+  "title": "Parse Hexadecimal",
+  "slug": "parse-hex",
+  "difficulty": "medium",
+  "tags": [
+    "strings",
+    "loops",
+    "bit-manipulation"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "parseHex",
+    "signature": "long parseHex(const char *s)",
+    "args": [
+      {
+        "name": "s",
+        "type": "char*"
+      }
+    ],
+    "returns": "long"
+  }
+}

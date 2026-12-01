@@ -1,0 +1,24 @@
+{
+  "title": "Collatz Steps",
+  "slug": "collatz-steps",
+  "difficulty": "easy",
+  "tags": [
+    "loops"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "collatzSteps",
+    "signature": "long collatzSteps(long n)",
+    "args": [
+      {
+        "name": "n",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

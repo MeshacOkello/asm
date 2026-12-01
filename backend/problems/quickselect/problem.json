@@ -1,0 +1,33 @@
+{
+  "title": "k-th Smallest",
+  "slug": "quickselect",
+  "difficulty": "hard",
+  "tags": [
+    "recursion",
+    "arrays"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 10000,
+    "seconds": 2
+  },
+  "function": {
+    "name": "kthSmallest",
+    "signature": "long kthSmallest(long *arr, long n, long k)",
+    "args": [
+      {
+        "name": "arr",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

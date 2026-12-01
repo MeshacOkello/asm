@@ -1,0 +1,34 @@
+{
+  "title": "Evaluate a Polynomial",
+  "slug": "evaluate-polynomial",
+  "difficulty": "medium",
+  "tags": [
+    "arrays",
+    "loops",
+    "arithmetic"
+  ],
+  "kind": "function",
+  "limits": {
+    "instructions": 1500,
+    "seconds": 2
+  },
+  "function": {
+    "name": "evaluatePolynomial",
+    "signature": "long evaluatePolynomial(const long *coeffs, long n, long x)",
+    "args": [
+      {
+        "name": "coeffs",
+        "type": "long[]"
+      },
+      {
+        "name": "n",
+        "type": "long"
+      },
+      {
+        "name": "x",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}
