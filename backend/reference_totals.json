@@ -1,741 +1,741 @@
 {
  "absolute-value": {
-  "fingerprint": "46182b32539707fdf3f6b1bab298b4f3f3ce3e3f4576fcffd8ffb56dabd4cb51",
+  "fingerprint": "05bb66e99339bfcb2730888c1ebd2b405a20258844e40d85f8355f53cc6ef3e2",
   "totals": {
    "instructions": 27,
    "memory_accesses": 0
   }
  },
  "add-overflows": {
-  "fingerprint": "3cfa638f891c0d8b9ade265d3b710b78995202925ac8530644d57cf0c862c175",
+  "fingerprint": "29b23a2174156fecb1847d340cca625f4d9148900864d4df6eb4e6edc2ff1bd0",
   "totals": {
    "instructions": 165,
    "memory_accesses": 0
   }
  },
  "add-three": {
-  "fingerprint": "f2a685470ad94db89aad21f2eceac498565779985330c42daaa8c05bbe0988fb",
+  "fingerprint": "6df37daab92be834352817f7ae80a850ae18c6942f3600754c5fd0ac5e176573",
   "totals": {
    "instructions": 165,
    "memory_accesses": 0
   }
  },
  "alternating-sum": {
-  "fingerprint": "68a21e14718009b3ce22aaa72e75898cb969ce1fab13f157a38064f6f1cb792a",
+  "fingerprint": "96eb5626b5941a6f871f57f5ab2440b6615a937185d59ee8c39bde7588946ce4",
   "totals": {
    "instructions": 15153,
    "memory_accesses": 8743
   }
  },
  "anagram-check": {
-  "fingerprint": "5b08f8026b36edd2bf6a798a15fc50f2067c551e15664d1f7dcac1c4eeb0781c",
+  "fingerprint": "fe6856cbdf6ed880a24f612cfb8440484352b98d759b0f9312d13af7e581fe88",
   "totals": {
    "instructions": 44813,
    "memory_accesses": 17184
   }
  },
  "array-gcd": {
-  "fingerprint": "cd4dfcc9fc9ab9945a08c2eeafa3275f3da1f099496dc9b2f7bf86fdee669bea",
+  "fingerprint": "da554c6260c7137503a63b668b69e391e1c8fd990fa9e8514ae5620072323407",
   "totals": {
    "instructions": 25591,
    "memory_accesses": 1564
   }
  },
  "array-max": {
-  "fingerprint": "624cf5c4f24411f2d990302690719da3e7ee2357af5dfdcfc47baf9d8ee1c202",
+  "fingerprint": "4dd2124f05625b744fbbc95422fc33f8c9c74a1b24f7afdc0bfb45636e6bca50",
   "totals": {
    "instructions": 455,
    "memory_accesses": 91
   }
  },
  "array-sum": {
-  "fingerprint": "f9f2673695d583884ac40c745060ab6529d216eb3bee20f5492ad0c2a14ac348",
+  "fingerprint": "99da159e887c564790fbf1d6dccff60a82a1d301281e2c9584796396e204a2b9",
   "totals": {
    "instructions": 22605,
    "memory_accesses": 4477
   }
  },
  "balanced-brackets": {
-  "fingerprint": "a8538f125e56852aae75432b868310a6553965aa9448b08e4388f5630aeba12c",
+  "fingerprint": "3b70ab4388905e21a1dec800e1c8c92de32a09e6dd7fe6f3b8ce6ac41f3511c2",
   "totals": {
    "instructions": 48169,
    "memory_accesses": 6767
   }
  },
  "binary-search": {
-  "fingerprint": "613e0241ee0e84d49a2c46a3c29bfb89030edbcae4e9ea93c0048360a5936d0a",
+  "fingerprint": "dd862bbd2f4b329c2f60338a46950097651dc8c83904ef24257bc5c0ea28be2c",
   "totals": {
    "instructions": 2240,
    "memory_accesses": 206
   }
  },
  "binomial-coefficient": {
-  "fingerprint": "8ddb291e6b81c77f9f55d132ddf7040b77b00c34d9226b2e98cf29cf2fd2197e",
+  "fingerprint": "09a633b6668f48e8fd5ace9857500ea43f5abb5ba869e0fe231a48b7bb97029c",
   "totals": {
    "instructions": 3560,
    "memory_accesses": 0
   }
  },
  "celsius-to-fahrenheit": {
-  "fingerprint": "2e87e32955f28df5488a335839ef4bbe7c7c51884369895757c1b4d35658ba85",
+  "fingerprint": "de1700e4cb1d61228d2314994f27dc5ac376c502b7d3033e4af4469560f97525",
   "totals": {
    "instructions": 330,
    "memory_accesses": 0
   }
  },
  "clamp": {
-  "fingerprint": "1ac82cab444ca70811623251d53809b0a3cd8a537cfbb4f609bc1521c3ec4f2d",
+  "fingerprint": "841ba59ce54a675580d4acb18af69a59672c576a3b80cdf64b59c40f8fb65972",
   "totals": {
    "instructions": 275,
    "memory_accesses": 0
   }
  },
  "clamp-to-byte": {
-  "fingerprint": "a562bde85e71a928a0f2126f5d02bbbf176b716c74682b8cef516e06b1ad8454",
+  "fingerprint": "8bb480f204c5d7e2e9bf145c7cd91b9af47ce220d35dbc2db0246517b424eaf7",
   "totals": {
    "instructions": 330,
    "memory_accesses": 0
   }
  },
  "collatz-steps": {
-  "fingerprint": "94359cd0b6a5bf69519520a80715dbc4c9ba3b5ca7a136786fa6012076c2c324",
+  "fingerprint": "8025b61dafb41dafa8d2ff207d426fd59e01549c9dab908c0cbbf0a005b1cf19",
   "totals": {
    "instructions": 30075,
    "memory_accesses": 0
   }
  },
  "common-prefix": {
-  "fingerprint": "207b02e9abb40e532ca0d93c971383e53eabd322b1b4526a8a13c13f6c7221d5",
+  "fingerprint": "c832ec4c5b9689052a988b436adcafa1f1903c1da4a6d2a836456f456ff5cf62",
   "totals": {
    "instructions": 1531,
    "memory_accesses": 428
   }
  },
  "compare-strings": {
-  "fingerprint": "836029e865090d474417aa292efcb6df87edc0c7ac883a34a418ccea95b80004",
+  "fingerprint": "dae048472615c7f23218afba723a1d4052ec6dbea12341aee576b98b1ee31260",
   "totals": {
    "instructions": 1895,
    "memory_accesses": 698
   }
  },
  "count-char": {
-  "fingerprint": "df648ce13f57f032095ee9ca25a94884d7fc6a9a7e08d4bb4ebb0d3f0d3188b7",
+  "fingerprint": "77a537a388185f802e633d48bfc2871d450e96f732854f486b88b5da9b148f35",
   "totals": {
    "instructions": 20010,
    "memory_accesses": 4002
   }
  },
  "count-digits": {
-  "fingerprint": "0607a36948170d6162f3d83f8b66ab123eeb518999a9ef9502eaa214a0bb6d03",
+  "fingerprint": "e03cb903c8cad0fcc1a3379196498e27a044489d1314adf3c642ff88037f307d",
   "totals": {
    "instructions": 1693,
    "memory_accesses": 0
   }
  },
  "count-distinct-sorted": {
-  "fingerprint": "ef1cf01afb9ca83d33d188c1f7acec8e1317fe2cf25eb507e9b91c6d60234d50",
+  "fingerprint": "caf20db2a0a42dca04075dad41c1047a53ff1f03a126f5da6bd877a15e53fc08",
   "totals": {
    "instructions": 43469,
    "memory_accesses": 9576
   }
  },
  "count-inversions": {
-  "fingerprint": "47efbadc1022f65788d86b012d4b5083dd433c2da758e551e5ddb61c2a69e360",
+  "fingerprint": "bf903dc4991f552b28e0a63b4564540f62e4a09fade1f5fcdc6b5f08cdae1996",
   "totals": {
    "instructions": 95778,
    "memory_accesses": 13499
   }
  },
  "count-multiples-in-range": {
-  "fingerprint": "1ac1396316021889e2dc242b18bd3b0c547d271d99c09b3628d212c3fac828f9",
+  "fingerprint": "ac411a2bf1a26df3e36ab552bab242376825c38a358cf2c312283f20364f73dd",
   "totals": {
    "instructions": 715,
    "memory_accesses": 0
   }
  },
  "count-palindromes": {
-  "fingerprint": "5c460aef4d442275cf539e6e4f34b9192061a431b7020960ccceaa3928f685dd",
+  "fingerprint": "d39f713338b61d9de07f85b7616f6f0698f856bfc8cdeb98266b63a5bbc4397f",
   "totals": {
    "instructions": 45282,
    "memory_accesses": 550
   }
  },
  "count-primes": {
-  "fingerprint": "ee7fffd2067a9053483fabf884297a8e5fed44d49f9c26a5974c4ecc73e60fb2",
+  "fingerprint": "ad02c2c58921fd9893c818de31f96a5cdad0758d8837e4ee3faf35c21e0724d1",
   "totals": {
    "instructions": 69973,
    "memory_accesses": 550
   }
  },
  "count-value": {
-  "fingerprint": "7799a9e850c5bfb61e73c25ea94384bee33870d650f50312079c947ffaaf652f",
+  "fingerprint": "71b92230cdcbe73af953344a1e3a49fa08f6855c7f5b02d96313e24d90087aae",
   "totals": {
    "instructions": 28966,
    "memory_accesses": 4791
   }
  },
  "count-words": {
-  "fingerprint": "c8e0788ddc47ac2cc3edfdce814d3e9c1f45df0e8da763ad1be13f1346741cf9",
+  "fingerprint": "deb34300f9f74eaee5982990dcbae7667c5a93c19f552bb88bb7beee37ef9554",
   "totals": {
    "instructions": 52866,
    "memory_accesses": 6018
   }
  },
  "days-in-month": {
-  "fingerprint": "b427e3b4844cb9b90bdbce9b0d20252959aada3ce65ac70178ce71e2ec2556b5",
+  "fingerprint": "30c4cf5d019ff0b3f27d94ca73f6c9a064377920c39f9e80e917bf735095850f",
   "totals": {
    "instructions": 639,
    "memory_accesses": 0
   }
  },
  "dedupe-sorted": {
-  "fingerprint": "e20b572167f964efab3a019ccea2da3a0f4fd2742088a415f9fdac61e23c83bd",
+  "fingerprint": "8cbdf75592c2e0fdd3b0d24a00e0bd94f84291aa5c5cb2103bf3e5a9000fb0a0",
   "totals": {
    "instructions": 39292,
    "memory_accesses": 6285
   }
  },
  "difference-of-squares": {
-  "fingerprint": "d67f00200cc13b87df335e6976485e6ef4d5c039307083db029bbbccb8b50248",
+  "fingerprint": "0febb842976330a35dd7bca922e704c189c439ca612c0d1a3cd98231d4920279",
   "totals": {
    "instructions": 165,
    "memory_accesses": 0
   }
  },
  "digit-sum": {
-  "fingerprint": "5d03b7d8cc72956be08421f73eb2c326c26975941eb8a6a511d50c05e14b7333",
+  "fingerprint": "19afef30ee9aadbf83f0c9d9d13c44f2adf71d88b3cfa310afc3063198b930f7",
   "totals": {
    "instructions": 3227,
    "memory_accesses": 0
   }
  },
  "distance-squared": {
-  "fingerprint": "44ee32b5a1f875a2ba83cb85e359e563d6f494bf083e977b8ab40274198a4474",
+  "fingerprint": "e3207399ddc85e5f93eda28e7dd24e7a60fa609a5bd24201c89bca77a1aca437",
   "totals": {
    "instructions": 935,
    "memory_accesses": 440
   }
  },
  "dot-product": {
-  "fingerprint": "73201fa6d25892fb451b148cd4fd23dbe1f6043b66f9c5599d7e59a49dcf3d3a",
+  "fingerprint": "ee52c09c9d63d083bb5d67136dd5294cd5ace42d4c5b2f66eb4e8363da005899",
   "totals": {
    "instructions": 37012,
    "memory_accesses": 12264
   }
  },
  "ends-with": {
-  "fingerprint": "c37ac6a06eb882081e2b1cfb3a18395ff7d6d0e9b1e0a747b4dab7380b7e6ea0",
+  "fingerprint": "4c5e7f92acaba65fb2a9e592aa0947d3e92144400a15b7792ff960f75aeaf64f",
   "totals": {
    "instructions": 4486,
    "memory_accesses": 1872
   }
  },
  "evaluate-polynomial": {
-  "fingerprint": "ee0bf571ac2a9303853ebd0a4af4596150c7ac04b9515387659f68d2165c1758",
+  "fingerprint": "33a71853074ce8b7eec85014b8ae70b3264e3a70325606cff7984eec15bcb0b0",
   "totals": {
    "instructions": 7260,
    "memory_accesses": 1408
   }
  },
  "extract-bit-field": {
-  "fingerprint": "1d09c501c76fefa1317f2cb026d226c8e0f23477721cdd0d01cddb4d2de15b75",
+  "fingerprint": "df32c290926d0cc7f39d4f0da61e1fddd777ab0493989a805aa4fb1c0d29794a",
   "totals": {
    "instructions": 330,
    "memory_accesses": 0
   }
  },
  "fibonacci": {
-  "fingerprint": "25328016e1f9141b4f91b01ace163eeac6a4efa99d7c06c26d370d5f579ae9fe",
+  "fingerprint": "c754bce796615f80f1d9eed0ee4698b0529091b98ed06c20b61e478a655d6ada",
   "totals": {
    "instructions": 15611,
    "memory_accesses": 0
   }
  },
  "fibonacci-from-seeds": {
-  "fingerprint": "379b91733cd0a23e4a92cd2b99b46e759bbc753a992940e768dd32a1980765d6",
+  "fingerprint": "efcb518e4479feaa2c59bd672ea33ed3fe96dd8582c26755bddbcf3fd73cdd3a",
   "totals": {
    "instructions": 50670,
    "memory_accesses": 24216
   }
  },
  "find-substring": {
-  "fingerprint": "30416dd58d69a2adde9b13aa75ec16a812b6881faf818467f7a5c3c285311273",
+  "fingerprint": "14aa06868c16fc02fa702c04a2e40b364a417e13581bd9bf7686598d837d2285",
   "totals": {
    "instructions": 8393,
    "memory_accesses": 2987
   }
  },
  "flood-fill": {
-  "fingerprint": "8322be571271700205970741814f83d17ff15fc92e2694d8240a4ec7f2815325",
+  "fingerprint": "2e6570c4b883665bbb22aec6a29561c9ee06fbd4fa7c01e8ebfae03e564d3e75",
   "totals": {
    "instructions": 21581,
    "memory_accesses": 7571
   }
  },
  "floor-division": {
-  "fingerprint": "6f12f45173011360726c3a04a36403c1beb40d4b739972c291203846133ed881",
+  "fingerprint": "13caa092840921df393a98d0d80d18c9a8120d16b28d930ab7d46314cd8783ce",
   "totals": {
    "instructions": 434,
    "memory_accesses": 0
   }
  },
  "floor-log2": {
-  "fingerprint": "06ecbd0eb23d009f505e9bf5f2323b8885a7119eafdb9a75457d173c9ad7612f",
+  "fingerprint": "c0b3170fb50e8327acd3499bef98d019d3b7f79bc18691bc2d8705b4da2b1e4e",
   "totals": {
    "instructions": 220,
    "memory_accesses": 0
   }
  },
  "gcd": {
-  "fingerprint": "a27c97cf3b98ca6c147249a6d37e953ff100f0c5a75b1c23fd721c656dbdc17c",
+  "fingerprint": "928cecf7359c60f7b81bd35fcffe6318245bb815bf9da4b8eeb9e9a82dbeeea6",
   "totals": {
    "instructions": 3116,
    "memory_accesses": 0
   }
  },
  "gray-decode": {
-  "fingerprint": "fc73fdfc6bbc40ee9b66d710439c300231107f40d44453bc788235c338ca18a2",
+  "fingerprint": "223866b6431422e84deeb61e8d3bb21426d140cef29cf4715780fc94925e939f",
   "totals": {
    "instructions": 385,
    "memory_accesses": 0
   }
  },
  "hanoi-moves": {
-  "fingerprint": "abafb99e959700c1cee012652d0aecddb59f79c94491bff582596dfe565c8bf5",
+  "fingerprint": "e3b3dda59c2f20ce3c34e69439fe0fb8bd7c3c1810c170ebb91f330934dc3d78",
   "totals": {
    "instructions": 16085,
    "memory_accesses": 7100
   }
  },
  "histogram": {
-  "fingerprint": "4df96a572a6277a48ab0f9cb248415b9981e2a867489bb5a7d4c135f847e9799",
+  "fingerprint": "1402f5e0c3501889056abf7c1882031223a2f0ae0034e4d63bb083e9b4bb822f",
   "totals": {
    "instructions": 36045,
    "memory_accesses": 14250
   }
  },
  "increment-digits": {
-  "fingerprint": "c3972807ba114a96752a2c589e708ac4402ddb43ac9e9cf7a0673e409a15a503",
+  "fingerprint": "8c9876bacf2a7150b18555e7b23a024af65c87ba51fd4cbba3fa2b5d0a100220",
   "totals": {
    "instructions": 2496,
    "memory_accesses": 592
   }
  },
  "insert-bit-field": {
-  "fingerprint": "8300968fdcfa24c1670440269803044158ca145e7ef303bd5efb6d36a2f6bc38",
+  "fingerprint": "a4e86c3252b759218680e1b325f79706f94aae212ce55f3067cd897fad3ce887",
   "totals": {
    "instructions": 550,
    "memory_accesses": 0
   }
  },
  "insertion-sort": {
-  "fingerprint": "bca6e04422ae8c809d943aa56e16d71a9598eed0bd08fe4861e6b9f3f8ad6749",
+  "fingerprint": "9fe85ca4922328029f156e2dd8317866ae2f764785f5c5f2693ad8a989aa45c0",
   "totals": {
    "instructions": 54703,
    "memory_accesses": 12171
   }
  },
  "integer-square-root": {
-  "fingerprint": "c4b5f636771ae9ce13ff224247d198f0f8e5cfad003665d3be9442282455ff9d",
+  "fingerprint": "da95c1dcdb9c810eb0daf7c90b38cc4b4fe40a72ba90e36ddb9ab53e47d7c9c3",
   "totals": {
    "instructions": 10175,
    "memory_accesses": 0
   }
  },
  "interleave-bits": {
-  "fingerprint": "e6bf473291c393bb34d6a2dac093001875a82862d0e70139670fdf892905f644",
+  "fingerprint": "d5682fc6963769494e0d0a160f6aaefe07212351a78341a8a09ebb8e580953a5",
   "totals": {
    "instructions": 23100,
    "memory_accesses": 0
   }
  },
  "is-prime": {
-  "fingerprint": "6e1cd4225063b4636fb143c685ce9b2ae714cf616d766d725eaca3b649b8b0dd",
+  "fingerprint": "df7a70b98e94214d9c92c46a22c41719830e5aae99368e240fe488ae2be65155",
   "totals": {
    "instructions": 42163,
    "memory_accesses": 0
   }
  },
  "is-sorted": {
-  "fingerprint": "60cb2c870a1acab6e1d2c634520f0677b9cdbe410f2ba1ff9bbaa188b8688e9c",
+  "fingerprint": "7aefb0d4b3c405e461bda5508557dc4187a5c3e48b7a499396df632b3075a875",
   "totals": {
    "instructions": 37481,
    "memory_accesses": 8276
   }
  },
  "lattice-paths": {
-  "fingerprint": "b563baefeb412b37bde35ad69668311205e61aa5f8963d87d2c095e5faf10fcf",
+  "fingerprint": "674e58e433709d082be4c67ce78e16486fc86f2a790d1e4dc9b31f30f397b81a",
   "totals": {
    "instructions": 21972,
    "memory_accesses": 9680
   }
  },
  "lcm": {
-  "fingerprint": "756bc4926680fd534e4e247c514fcb7e8ecd7928c1f45a71a090d43df26ca39b",
+  "fingerprint": "0a3e7d8cf8627f5aa1297b617d962696167428f7282571771e227356721e6e9d",
   "totals": {
    "instructions": 2501,
    "memory_accesses": 440
   }
  },
  "leap-year": {
-  "fingerprint": "451eb751fe182683fa81cacc47da5bc278841b8a2c2ee630a6daf41e048f2d5d",
+  "fingerprint": "21ebea9b42961ba75f5b1e346e5022e419b3dccd27e08375287b0c58c12476f2",
   "totals": {
    "instructions": 532,
    "memory_accesses": 0
   }
  },
  "longest-run": {
-  "fingerprint": "bbf99d4efcac2449d95af3061c5d4995b226bbd4428c16ff1ce5b7ba5f7dedee",
+  "fingerprint": "9c61bfe43f5493bacdba57f4257ae6dc95a26c4fd7483b8d8c2a06af26823049",
   "totals": {
    "instructions": 54757,
    "memory_accesses": 4987
   }
  },
  "majority-element": {
-  "fingerprint": "0281ba7a5dd49b10ad2930de03c4552b72756305aa955c1df4b876fba5b7368d",
+  "fingerprint": "e2dcf7c7d0b78aadd2be495e014824f332cf8c5f4d65e9775b97b67a4aff40b5",
   "totals": {
    "instructions": 27289,
    "memory_accesses": 2882
   }
  },
  "max-digit-sum-index": {
-  "fingerprint": "2f526ac867cafa9d32aaaca5fbe6fcf0c8ab14e3c0adeffe3db0b5b2b594cd98",
+  "fingerprint": "47418b71fc6a1b48e0a1d3289d4c348e30cc454b6301f325ece6952e7b263601",
   "totals": {
    "instructions": 33708,
    "memory_accesses": 1294
   }
  },
  "maximum-subarray": {
-  "fingerprint": "b6919d792fb5b20d4bd31d05eb11a13dd486ec5317811acf5ac79af73e5f3c24",
+  "fingerprint": "48280faf45bd64a7fa9b883b106b0ad093ac8e394864b590bdf402c863367fc1",
   "totals": {
    "instructions": 37285,
    "memory_accesses": 3745
   }
  },
  "mccarthy-91": {
-  "fingerprint": "8a249483b18cf60b8d00e452e166ac7ece98564e7864c9cf871aba733a6cf772",
+  "fingerprint": "459d90038359f104a29c966ed4c5e0407bd790bc1c646d27f52675f675054b2f",
   "totals": {
    "instructions": 33006,
    "memory_accesses": 10088
   }
  },
  "median-of-three": {
-  "fingerprint": "f0f83797c8a5d4ebc3119e9ee9ca71638421f8a7efaf4828bd05f4dc9dc88e11",
+  "fingerprint": "e1b5a0171a72b7956e601aae8cf05da7b71cdb058b8adbf32474f06b49538609",
   "totals": {
    "instructions": 440,
    "memory_accesses": 0
   }
  },
  "merge-sorted": {
-  "fingerprint": "7591fb4240fa2f5d01865a2667e32fdb574735c997c53b3c9b81907a14935d03",
+  "fingerprint": "39ab318f9a6e847edf82d989e8d176996cb3631e67e6ed616125e8dc599b78ea",
   "totals": {
    "instructions": 42027,
    "memory_accesses": 12876
   }
  },
  "min-index": {
-  "fingerprint": "993b05766a1375702c62867a3a7b37a601e129fadc41a901e80a6e3695619f99",
+  "fingerprint": "a00cfa919bf7db8783b190a3f422eff8b050e53792f058564cf00b85732350ad",
   "totals": {
    "instructions": 35480,
    "memory_accesses": 5044
   }
  },
  "modular-inverse": {
-  "fingerprint": "d018546136901f48d430d8187825ad8e932310d601cfe86d52cbcc7a47f77495",
+  "fingerprint": "e26fe97bc2e4638717016e2285a65ea5ae31982336b3f82b06fe39f61cff3453",
   "totals": {
    "instructions": 7273,
    "memory_accesses": 2898
   }
  },
  "modular-power": {
-  "fingerprint": "1f1d4f1fe66930cf5661723b80ff80db466cb3f461e82e61ea54ec20dcef4470",
+  "fingerprint": "28438f876c15aaa4043a7d541523847c99ad1e643b521c0255901291222d6424",
   "totals": {
    "instructions": 11117,
    "memory_accesses": 0
   }
  },
  "move-zeros": {
-  "fingerprint": "aa29de298dd7b76dd92ef1321ea317f34bc1308dee204fb262112f3926af5387",
+  "fingerprint": "4ac6661e1ac59472d1cb5a2f368865afae53faafec7e1c21246ad162201ef2d1",
   "totals": {
    "instructions": 49468,
    "memory_accesses": 10794
   }
  },
  "next-power-of-two": {
-  "fingerprint": "798294f7b01f1f2698c4ecdc6d5569c58233d2d6f17364485882ba4e7c9eb7a0",
+  "fingerprint": "81620bbf68fac99e8b36601ca73b7cb8a66f31b6994f9fc7fa204657ab60818d",
   "totals": {
    "instructions": 385,
    "memory_accesses": 0
   }
  },
  "next-same-popcount": {
-  "fingerprint": "415c0bcfc93d4eced6072977c9543f7282d36c99871e0e2ab052a3f547256752",
+  "fingerprint": "21016b6dc33a796f56e2e42c045ddb446a4cf93495b4333c199e71af619bee2c",
   "totals": {
    "instructions": 440,
    "memory_accesses": 0
   }
  },
  "overflow-safe-average": {
-  "fingerprint": "bdfb73d5c147da7bf6c0b699ad8756dae57d048966948a8e7a7a084b604a4fa3",
+  "fingerprint": "5e3c8bd45c50df074211fd8ba53b99a9466f63becff37b8b704d1595f5c8c6bf",
   "totals": {
    "instructions": 220,
    "memory_accesses": 0
   }
  },
  "pair-with-sum": {
-  "fingerprint": "66f339af45aa24073dbe3b28e65dae4221f60301c1506b22b5939c11d0835636",
+  "fingerprint": "70f9983eea65893ab8d2ee20a2be63b285101f747a3ad5146c8c4dae8d6d627b",
   "totals": {
    "instructions": 28155,
    "memory_accesses": 5594
   }
  },
  "parse-hex": {
-  "fingerprint": "983f3bf81b61418b70f35007e6a705b57b186b3072f94311032b54da07191869",
+  "fingerprint": "b44729f04394d0898c0c99cef18212c13227024c63848727ccec30e5e3678f74",
   "totals": {
    "instructions": 4309,
    "memory_accesses": 517
   }
  },
  "parse-integer": {
-  "fingerprint": "412d15ecf9f3d29cdbebc053d884115c16df04e4847a60a7af070ab99ed7960f",
+  "fingerprint": "efd79e662a64c2f462bbc4082069fcd81052740f50d22322392217e8f9805b29",
   "totals": {
    "instructions": 3229,
    "memory_accesses": 599
   }
  },
  "partition-by-sign": {
-  "fingerprint": "ca280a61c5fca15aac81f5feed711f584ad37cd8de2812a7a5ec8a032007d0c8",
+  "fingerprint": "394b8d30deb8a459276f075daafe9bf8ed92ea039518eb392dbf11a2707f8391",
   "totals": {
    "instructions": 42292,
    "memory_accesses": 8874
   }
  },
  "pop-count": {
-  "fingerprint": "dddf0e1ba833d07ddcb3d35580d51b9c18e6c1535b1f7ef8838b47e1994fe26b",
+  "fingerprint": "f1604c45826e1d54f2378fda7efaba110e7096f01ea7ead7097e1b6084fc5932",
   "totals": {
    "instructions": 12675,
    "memory_accesses": 0
   }
  },
  "power-of-two": {
-  "fingerprint": "2852d9508deb2a22dbced34e4b9ba213772fa65cc8a75042d7248ee866177688",
+  "fingerprint": "2366f14fe8715792fab96353b08bf1a5d4e176a3900afb49cebcfaf8f57b737b",
   "totals": {
    "instructions": 304,
    "memory_accesses": 0
   }
  },
  "prefix-sums": {
-  "fingerprint": "2ab1a8299a1b32d590207245d47787d93cdf698ba21dad0c3b3b277e8833514e",
+  "fingerprint": "c2b041d4047cb04f67ff8d34a30b14eac204a0282209d88a1b3657b89daa4667",
   "totals": {
    "instructions": 36273,
    "memory_accesses": 12036
   }
  },
  "quadratic-value": {
-  "fingerprint": "d27f836e4b0116af379edd27b99719e2629a67f53b06d530bc49ebb7c7ef1dcc",
+  "fingerprint": "893dff905699a850b8ba0c8aa991e99c1d03d32307b3df453bcaa75126d4c9fe",
   "totals": {
    "instructions": 165,
    "memory_accesses": 0
   }
  },
  "quickselect": {
-  "fingerprint": "d86d15ae1914fea5de838386ec764478aa6737d074028acf1b0b35d8a756b60d",
+  "fingerprint": "381933a137844cf6e60ea3f3d2c2dedd356860373cdb334a4e6462f885678b33",
   "totals": {
    "instructions": 23183,
    "memory_accesses": 5984
   }
  },
  "recursive-factorial": {
-  "fingerprint": "ad66c7f7e98b368ed8c0c0da072093ccb26ea31414fb8e98131f8aac6b84405a",
+  "fingerprint": "cea02bdead93a3dbda53fd88d132e540fabf9097b440628ee7d048b1bcc31b71",
   "totals": {
    "instructions": 500,
    "memory_accesses": 232
   }
  },
  "recursive-power": {
-  "fingerprint": "a000a68ba0e9f928b300f128d9adfebf9df08beeb68a2453db6a118967001293",
+  "fingerprint": "b36a029418b668e7acbe7e75ed7d6c022d3131f4904bdc7795b44e20737bda6e",
   "totals": {
    "instructions": 10255,
    "memory_accesses": 6992
   }
  },
  "remove-value": {
-  "fingerprint": "096de78712b3d23241000da89a743ff3847d4a14002e2369866e402946cad910",
+  "fingerprint": "a5c5563ae0216463bcc8d1297d4568c1e8d25aabb5425a10fd7e5090b4621f75",
   "totals": {
    "instructions": 31811,
    "memory_accesses": 6653
   }
  },
  "reverse-array": {
-  "fingerprint": "3711806eb25dc55e72f7c8f264c41ab7bac1e016387ea726a717378f8cf60b91",
+  "fingerprint": "68b139cbd1a21af5aa565743f058e49e08b0499e44cf2b17cdff85d2cdd1cbbd",
   "totals": {
    "instructions": 26066,
    "memory_accesses": 14684
   }
  },
  "reverse-digits": {
-  "fingerprint": "cbd9a7978a0ec545c3b2dd52c027a85f7efe11b3f6afacbda2c971be528b790c",
+  "fingerprint": "9bcc4551d3d6847fc13f119acaf224976e52c7565bd98197d7ba8293ac72ecfe",
   "totals": {
    "instructions": 3491,
    "memory_accesses": 0
   }
  },
  "rotate-left": {
-  "fingerprint": "6f0506dbf895c0fcad26358d85c0d69aefa0b13f0b895adeda315bd3c3886319",
+  "fingerprint": "7cb7da7d7b6e0dcda9240c0b5774553715e61634ca25fc8cf151231b3d8e62d4",
   "totals": {
    "instructions": 165,
    "memory_accesses": 0
   }
  },
  "rotate-right": {
-  "fingerprint": "7bd23393bd3af996d2c820a40361bda4d8ef300b2a0f3e186c18cef40c638aa8",
+  "fingerprint": "238277916805ae476efe80541e0a9bca7848790ca6aabba8a5d78678d1ac1069",
   "totals": {
    "instructions": 15486,
    "memory_accesses": 8440
   }
  },
  "round-up-to-multiple": {
-  "fingerprint": "7deab7719d097a832c96115bed53a0c774f3e6a094c4164379c08183ce645e7c",
+  "fingerprint": "57e6b872dd66e2b1be53e961a3304d1ab83ab44b4814e505772ab1b575e9d51c",
   "totals": {
    "instructions": 275,
    "memory_accesses": 0
   }
  },
  "scale-array": {
-  "fingerprint": "98dd47bdc723be1f79595bbde9317257c2c8ab222d5659303f1977eac8ef4d3e",
+  "fingerprint": "b0a6858bf15a2dfe329b9bcdc54510b8ea216fa620773e2105ed514b5308fa21",
   "totals": {
    "instructions": 39410,
    "memory_accesses": 13100
   }
  },
  "second-largest": {
-  "fingerprint": "dcabb0ebf09a4aabc76b08a90c9235928bd09c45001f257984602500d8a4ffd4",
+  "fingerprint": "ccfb4181e5ee4a2eb00a33a082f55594b3afe5abca8a4da90588f358dc4eb054",
   "totals": {
    "instructions": 18016,
    "memory_accesses": 1863
   }
  },
  "sign-extend-field": {
-  "fingerprint": "f849d30074d7fd7c2b24ab5b2c90968933f0f24ceaa9d8edcf88733be4353e2d",
+  "fingerprint": "920b0086cc395a7bcc28978d3eaf4cb00e8905caa973d2714fd517c98042ac61",
   "totals": {
    "instructions": 275,
    "memory_accesses": 0
   }
  },
  "sign-of": {
-  "fingerprint": "9fa51d2e0cc777e737881fe5baaafe2eadc01cff48f07da5c6d310736e9f44ef",
+  "fingerprint": "83ab24bca1c940636355c07a30f09d76c232ba3504959cd923e2b9af9b5935a6",
   "totals": {
    "instructions": 220,
    "memory_accesses": 0
   }
  },
  "string-hash": {
-  "fingerprint": "d5be7c2721f8548de34b2cb8af029adaa2ee3f2c1df836d6e176d1287ddc610c",
+  "fingerprint": "5171fcf200aa1d9fe867361fb556a24f601ede5bc03d7a96ccdf423ba27fb05c",
   "totals": {
    "instructions": 40746,
    "memory_accesses": 10159
   }
  },
  "string-length": {
-  "fingerprint": "9aecbcdcd5549339c1b6229824bcddd51eac4d52388e68bb6447eb78aefc7aab",
+  "fingerprint": "6fcffcb3e685d2b95629fdd3488abe850daeeac48561a1e8b703730317db03f4",
   "totals": {
    "instructions": 512,
    "memory_accesses": 238
   }
  },
  "string-palindrome": {
-  "fingerprint": "b405e1f2e1420efaff6758415376708a0ea117fd21a7e3de9faf7f2869c1a698",
+  "fingerprint": "a1c58300e4465608f59f7cdc8f379f2c17f4c906b09f9604a270c21f54a1c7c2",
   "totals": {
    "instructions": 33564,
    "memory_accesses": 12318
   }
  },
  "subset-sum": {
-  "fingerprint": "682f6ef17b18596c67432a87924c91149d4396b63e94bd857830183af59aaff9",
+  "fingerprint": "7fbf4de5843be0ed3c21bb64861f885b2d8aac6f5a50d11fbecf06dbcce8ed0b",
   "totals": {
    "instructions": 26612,
    "memory_accesses": 11484
   }
  },
  "sum-input": {
-  "fingerprint": "f3db1b5233c3bd91d5b72a1a3664771bffa8d10f2a61b49ed30f8fe752b328f4",
+  "fingerprint": "d0d823ca4fcbd5e7ba0c9b2596c559fb9ebf9ae2325b2d86ae2fbb22a4ea49b1",
   "totals": {
    "instructions": 478,
    "memory_accesses": 114
   }
  },
  "sum-to-n": {
-  "fingerprint": "64e2624d84ff87dd7ed02ba54432807e9a186c892059e1ef931079b0b073419e",
+  "fingerprint": "8efff8a8b5dad24de890baa1212e8ef07b3685776f290f663e22f1b64dd44e31",
   "totals": {
    "instructions": 6383,
    "memory_accesses": 0
   }
  },
  "three-way-compare": {
-  "fingerprint": "c337b4df98ff6fd7e598c0331ef05da6b0ca9d658edefe8a0605248c81657035",
+  "fingerprint": "acb9b9868242f4598f7ef34243cb1d8cf07be9ea2e5b9e68a460e135c0761e22",
   "totals": {
    "instructions": 220,
    "memory_accesses": 0
   }
  },
  "time-to-seconds": {
-  "fingerprint": "26fb89cdb8afaca3338d1f682ca1e4709c0788ef6a5d5a7f54236be3a0c75f9f",
+  "fingerprint": "581f1beba146fb756d8fb57a3fdcbd6f0ebd5b3672c0ca27f7b9fc4976ac68a9",
   "totals": {
    "instructions": 330,
    "memory_accesses": 0
   }
  },
  "trailing-zeros": {
-  "fingerprint": "7698e6e505b095aeec355effd801a8142ce89e37578fb8fac936932b5f210c4c",
+  "fingerprint": "394f12f1fb558a391be6728c1c2f242bedd49c863c9107f5b2d5f72d7e14eb88",
   "totals": {
    "instructions": 165,
    "memory_accesses": 0
   }
  },
  "transpose-matrix": {
-  "fingerprint": "eef4989ad8c0ab0c43925af7f41c308ffade3dcba29c582b87f6372008a930c8",
+  "fingerprint": "9d761764a79c415b23d4d5ecfc6356a48e633b27ba2de855c1d100628e6af8db",
   "totals": {
    "instructions": 24915,
    "memory_accesses": 8632
   }
  },
  "tree-depth": {
-  "fingerprint": "b16376133de5f410aada08007a007b1c87be85f947d41724350cf9ce21f62302",
+  "fingerprint": "561862a4839ccbbb2dda2c26a3674533b1720b49a3da67143b9a903b77419c11",
   "totals": {
    "instructions": 25357,
    "memory_accesses": 13034
   }
  },
  "triangle-kind": {
-  "fingerprint": "89ed97193bd95b516ba04e8ecb40ba97ca0dd5ab0859c55beb8cb19ec7ed062e",
+  "fingerprint": "eefa346797dcc429c329d193cc985b5ef796bb71172d4965c2342a7c0b2b81eb",
   "totals": {
    "instructions": 617,
    "memory_accesses": 0
   }
  },
  "truncated-remainder": {
-  "fingerprint": "4e0da2f867dbfcfda4886e75d510f9507e67b762f0d0bb94802a522ce5c082a7",
+  "fingerprint": "642bc1528e78680b645b4add486c18ee43a5eb86d999ef7c799ab792b77aab16",
   "totals": {
    "instructions": 165,
    "memory_accesses": 0
   }
  },
  "unsigned-less-than": {
-  "fingerprint": "b2f756bf99964cbb09ef324a4cb4cca43fb79daee30beef54ae494b42e23e288",
+  "fingerprint": "1e20a7f7b8abf6d6f0929c0a970fa29090d9c2a1a4a0d7890aa88e84a0c5b4eb",
   "totals": {
    "instructions": 165,
    "memory_accesses": 0
   }
  },
  "valid-identifier": {
-  "fingerprint": "684bffcb73060ec8d4f875a1c0eec8ca37d1185f2096f75fe7112a25ca3d190b",
+  "fingerprint": "630352dc4d05658e8cc4e84140e48244fe74b4a2e7a1edbd56d938d6ac54d4e0",
   "totals": {
    "instructions": 2969,
    "memory_accesses": 322
   }
  },
  "widening-multiply": {
-  "fingerprint": "f99b8689d21344858541cdf8ea7a6f9b7866c87fa355674acd7a7967fd25d32c",
+  "fingerprint": "80d5235948cf2f58139fa187911ffa5647d473ad828a410f3054d7936ea521b3",
   "totals": {
    "instructions": 110,
    "memory_accesses": 0
