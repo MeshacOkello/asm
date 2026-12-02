@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blamesProgram, fromClient, fromResponse, fromTransport, showsDetail } from './errors.js';
+import { blamesProgram, developerNote, fromClient, fromResponse, fromTransport } from './errors.js';
 
 const structured = {
     error: 'Line 3: This instruction read 8 bytes at 0x0, which is not memory the program owns.',
@@ -42,41 +42,58 @@ test('an unknown kind is treated as a simulator problem, not the program', () =>
 });
 
 test('a payload with only the flat fields still produces a message', () => {
-    const error = fromResponse({ error: 'assembly_code must be a string' }, { status: 400 });
+    const error = fromResponse({ error: 'That submission does not exist.' }, { status: 404 });
     assert.equal(error.kind, 'request');
-    assert.equal(error.message, 'assembly_code must be a string');
+    assert.equal(error.message, 'That submission does not exist.');
     assert.equal(error.line, null);
 });
 
-test('an empty payload never leaves the message blank', () => {
-    assert.equal(fromResponse(null, { status: 503 }).message,
-        'The simulator returned HTTP 503.');
-    assert.equal(fromResponse(null, { status: 503 }).kind, 'internal');
-    assert.equal(fromResponse({}).message, 'The simulation request failed.');
-    assert.equal(fromResponse({ error: '   ' }).message, 'The simulation request failed.');
+// What the student reads never names a status code, a route or a command.
+const DEVELOPER_WORDS = /HTTP|\d{3}|\/simulate|endpoint|backend|flask|port|JSON|fetch/i;
+
+test('an empty payload never leaves the message blank, and keeps the status for developers', () => {
+    const failed = fromResponse(null, { status: 503 });
+    assert.equal(failed.kind, 'internal');
+    assert.equal(failed.message, "The simulator couldn't finish that request.");
+    assert.equal(failed.suggestion, 'Try again in a moment.');
+    assert.equal(failed.detail, 'HTTP 503');
+    assert.equal(fromResponse({}).message, "The simulator couldn't finish that request.");
+    assert.equal(fromResponse({ error: '   ' }).message, "The simulator couldn't finish that request.");
 });
 
-test('an HTML error page is reported as a status, not as a parser error', () => {
+test('an HTML error page is reported plainly, with the status and page logged', () => {
     const page = '<!doctype html><title>500 Internal Server Error</title>';
     const error = fromTransport(null, { status: 500, body: page });
     assert.equal(error.kind, 'internal');
-    assert.match(error.message, /HTTP 500/);
-    assert.ok(!error.message.includes('JSON'));
-    assert.ok(error.detail.startsWith('<!doctype'));
+    assert.doesNotMatch(`${error.message} ${error.suggestion}`, DEVELOPER_WORDS);
+    assert.match(error.detail, /^HTTP 500; /);
+    assert.match(error.detail, /<!doctype/);
 });
 
-test('a missing endpoint says the backend may be the wrong one', () => {
+test('a proxy that cannot reach the backend reads as unreachable, not as a bad reply', () => {
+    for (const status of [502, 503, 504]) {
+        const error = fromTransport(null, { status, body: '' });
+        assert.equal(error.kind, 'network');
+        assert.equal(error.message, "Can't reach the simulator.");
+        assert.equal(error.suggestion, 'Try again in a moment.');
+        assert.match(error.detail, new RegExp(`^HTTP ${status} from the proxy: is the backend running\\?`));
+    }
+});
+
+test('a missing endpoint tells developers the backend may be the wrong one', () => {
     const error = fromTransport(null, { status: 404, body: 'Not Found' });
     assert.equal(error.kind, 'request');
-    assert.match(error.suggestion, /\/simulate endpoint/);
+    assert.doesNotMatch(`${error.message} ${error.suggestion}`, DEVELOPER_WORDS);
+    assert.match(error.detail, /HTTP 404; not found: check that the backend/);
 });
 
-test('a failed fetch names the backend rather than showing "Failed to fetch"', () => {
+test('a failed fetch says the simulator is unreachable and logs how to start it', () => {
     const error = fromTransport(new TypeError('Failed to fetch'));
     assert.equal(error.kind, 'network');
-    assert.match(error.message, /did not reach the simulator/);
-    assert.match(error.suggestion, /port 5001/);
-    assert.equal(error.detail, 'Failed to fetch');
+    assert.equal(error.message, "Can't reach the simulator.");
+    assert.equal(error.suggestion, 'Check your connection, then try again.');
+    assert.doesNotMatch(`${error.message} ${error.suggestion}`, DEVELOPER_WORDS);
+    assert.match(error.detail, /^Failed to fetch; .*port 5001/);
 });
 
 test('a cancelled request produces no error to show', () => {
@@ -85,25 +102,29 @@ test('a cancelled request produces no error to show', () => {
     assert.equal(fromClient(abort), null);
 });
 
-test('a browser-side consistency failure keeps its own message', () => {
+test('a browser-side failure shows a plain sentence and logs its own text', () => {
     const error = fromClient(new Error('Continuation changed the recorded stdout.'));
     assert.equal(error.kind, 'internal');
-    assert.equal(error.message, 'Continuation changed the recorded stdout.');
-    assert.match(error.suggestion, /Load the program again/);
+    assert.equal(error.message, 'Something went wrong on this page.');
+    assert.equal(error.suggestion, 'Reload the page and try again.');
+    assert.equal(error.detail, 'Continuation changed the recorded stdout.');
+    const visualizer = fromClient(new Error('x'), { suggestion: 'Select Load to run the program again.' });
+    assert.equal(visualizer.suggestion, 'Select Load to run the program again.');
 });
 
-test('the raw assembler or CPU code is kept out of a program error', () => {
-    // It adds nothing to a sentence that already says what is wrong.
+test('details are never shown, but a tool failure logs them for developers', () => {
+    // A raw assembler or CPU code adds nothing to a sentence about the program.
     for (const kind of ['assembly', 'unsupported', 'runtime']) {
         const error = fromResponse({ error_info: { kind, message: 'x', detail: 'KS_ERR_X' } });
-        assert.equal(error.detail, 'KS_ERR_X');   // still carried, for tests and logs
-        assert.equal(showsDetail(error), false);  // but not shown to the student
+        assert.equal(error.detail, 'KS_ERR_X');   // still carried, for tests
+        assert.equal(developerNote(error), null);
     }
-    // For a failure of the tool itself it is the only clue there is.
+    // For a failure of the tool itself it is the clue, so it goes to the console.
     for (const kind of ['request', 'internal']) {
-        assert.equal(showsDetail(fromResponse({ error_info: { kind, message: 'x', detail: 'd' } })), true);
+        assert.equal(developerNote(fromResponse({ error_info: { kind, message: 'x', detail: 'd' } })),
+            `${kind === 'request' ? 'Request problem' : 'Simulator error'}: x (d)`);
     }
-    assert.equal(showsDetail(fromResponse({ error_info: { kind: 'internal', message: 'x' } })), false);
+    assert.equal(developerNote(fromResponse({ error_info: { kind: 'internal', message: 'x' } })), null);
 });
 
 test('long text is truncated so one error cannot flood the panel', () => {

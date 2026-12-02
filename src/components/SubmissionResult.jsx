@@ -160,9 +160,9 @@ export default function SubmissionResult({ id, user, problem, formats, onOpen, o
             </div>
 
             {submission.status === "error" && (
-                <ErrorMessage error={{ kind: "internal", message: "The grader failed on this submission.",
+                <ErrorMessage error={{ kind: "internal", message: "Grading failed on this submission.",
                     parts: null, line: null, sourceLine: null,
-                    suggestion: "Submit again. If it keeps happening, the problem is in the simulator, not your code.",
+                    suggestion: "Submit again; if it keeps failing, the problem is in the simulator, not your code.",
                     detail: null }} formats={formats} />
             )}
 

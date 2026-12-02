@@ -89,8 +89,12 @@ test('sign-in links return to an app route', () => {
     assert.equal(loginUrl('#/problems/sum-to-n'), '/auth/login?next=%2F%23%2Fproblems%2Fsum-to-n');
     assert.equal(loginUrl('https://evil.example'), '/auth/login?next=%2F%23%2Fproblems');
     assert.equal(loginUrl(), '/auth/login?next=%2F%23%2Fproblems');
-    assert.equal(loginErrorFrom('#/problems?login_error=Google%20sign-in%20was%20cancelled.'),
-        'Google sign-in was cancelled.');
+    assert.equal(loginErrorFrom('#/problems?login_error=unavailable'), 'Google sign-in is unavailable right now.');
+    assert.equal(loginErrorFrom('#/problems?login_error=cancelled'), 'Sign-in was cancelled.');
+    assert.equal(loginErrorFrom('#/problems?login_error=expired'), 'Sign-in expired before it finished. Sign in again.');
+    // Text in the link is never shown: an unknown code reads as unavailable.
+    assert.equal(loginErrorFrom('#/problems?login_error=Your%20account%20is%20locked.%20Call%20555-0100'),
+        'Google sign-in is unavailable right now.');
     assert.equal(loginErrorFrom('#/problems'), null);
 });
 

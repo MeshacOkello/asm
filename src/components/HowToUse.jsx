@@ -194,7 +194,7 @@ export default function HowToUse({ section, hasUnsavedCode, onOpenExample }) {
                             ["Not supported", "The simulator does not support this syntax or library operation."],
                             ["Runtime error", "Execution failed. Earlier steps remain available; use Back to inspect the state before the failure."],
                             ["Instruction limit", "The run reached 10,000 instructions. Check loops and termination conditions; a long valid program can also reach this limit."],
-                            ["Simulator / connection error", "The tool could not produce a result. Retry Load and check the backend if the error persists."],
+                            ["Simulator / connection error", "The simulator could not produce a result, and your program is not the cause. Select Load again; if it keeps happening, try later."],
                         ]} />
                         <CodeExample example={ex.nullPointer} onOpen={requestOpen} />
                     </Section>

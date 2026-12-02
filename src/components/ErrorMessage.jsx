@@ -1,14 +1,31 @@
+import { useEffect } from "react";
 import NumberText from "./NumberText";
-import { blamesProgram, describe, showsDetail } from "../errors";
+import { blamesProgram, describe, developerNote } from "../errors";
 
-// One presentation for every failure: what kind it is, where it happened,
-// what went wrong, and what to try. A problem in the simulator or in the
-// request is labelled as such, so it never reads as a mistake in the program.
+// A mistake in the student's program gets a box: what kind it is, the line,
+// the source and what to try, since that is what they will fix. Any other
+// failure (the simulator, the network, a request) is not theirs to fix, so it
+// is one short sentence, with a next step when there is a useful one. Its
+// developer detail (a status, a route, a startup command) goes to the console.
 export default function ErrorMessage({ error, formats }) {
-    if (!error) return null;
-    const { label } = describe(error.kind);
-    const showsLocation = blamesProgram(error) && error.line !== null;
+    const note = developerNote(error);
+    useEffect(() => {
+        if (note) console.warn(note);
+    }, [note]);
 
+    if (!error) return null;
+    const text = <NumberText parts={error.parts} fallback={error.message} formats={formats} />;
+
+    if (!blamesProgram(error)) {
+        return (
+            <p className={`error-inline error-${error.kind}`} role="alert">
+                {text}{error.suggestion && <> {error.suggestion}</>}
+            </p>
+        );
+    }
+
+    const { label } = describe(error.kind);
+    const showsLocation = error.line !== null;
     return (
         <div className={`error-message error-${error.kind}`} role="alert">
             <p className="error-headline">
@@ -18,11 +35,13 @@ export default function ErrorMessage({ error, formats }) {
             {showsLocation && error.sourceLine && (
                 <pre className="error-source"><code>{error.sourceLine}</code></pre>
             )}
-            <p className="error-text">
-                <NumberText parts={error.parts} fallback={error.message} formats={formats} />
-            </p>
+            <p className="error-text">{text}</p>
             {error.suggestion && <p className="error-suggestion">{error.suggestion}</p>}
-            {showsDetail(error) && <p className="error-detail">{error.detail}</p>}
         </div>
     );
+}
+
+// The same inline sentence, for a message the page writes itself.
+export function InlineError({ children }) {
+    return <p className="error-inline" role="alert">{children}</p>;
 }

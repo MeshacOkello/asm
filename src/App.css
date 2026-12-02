@@ -1030,9 +1030,6 @@ textarea:focus-visible {
   --error-program: #a3301c;
   --error-program-bg: #fdf1ef;
   --error-program-border: #e7b4a9;
-  --error-tool: #7a5b16;
-  --error-tool-bg: #fbf5e6;
-  --error-tool-border: #ddc68c;
 }
 
 
@@ -1052,15 +1049,6 @@ textarea:focus-visible {
   line-height: 1.5;
 }
 
-/* A problem in the simulator or in the request is not the program's fault,
-   so it is toned differently from an error in the student's code. */
-.error-request,
-.error-internal,
-.error-network {
-  border-color: var(--error-tool-border);
-  background: var(--error-tool-bg);
-}
-
 .error-message p {
   margin: 0;
 }
@@ -1077,12 +1065,6 @@ textarea:focus-visible {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--error-program);
-}
-
-.error-request .error-kind,
-.error-internal .error-kind,
-.error-network .error-kind {
-  color: var(--error-tool);
 }
 
 .error-location {
@@ -1105,13 +1087,21 @@ textarea:focus-visible {
   color: var(--text-h);
 }
 
-.error-suggestion,
-.error-detail {
+.error-suggestion {
   color: var(--text);
 }
 
-.error-detail {
-  font: 11px/1.5 var(--mono);
+/* Any failure that is not the program's: one sentence, no box. */
+.error-inline {
+  margin: 0;
+  color: var(--error-program, #a3301c);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.code-panel > .error-inline {
+  flex: 0 0 auto;
 }
 
 .code-panel > .error-message {

@@ -317,7 +317,8 @@ export default function AssemblyVisualizer({ ref, active = true, formats, theme 
 
     // null means the request was cancelled, so nothing should be shown.
     function failureFrom(error) {
-        return error instanceof SimulationFailure ? error.error : fromClient(error);
+        return error instanceof SimulationFailure ? error.error
+            : fromClient(error, { suggestion: "Select Load to run the program again." });
     }
 
     async function handleLoad() {

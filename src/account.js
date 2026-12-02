@@ -8,11 +8,22 @@ export function loginUrl(hash = "#/problems") {
     return `/auth/login?next=${encodeURIComponent(`/${route}`)}`;
 }
 
-// An error sent back by a failed sign-in, read from the route's query.
+// What a failed sign-in shows, by the code the server sent back. The page
+// never shows text from the link itself, so a crafted link cannot put words
+// on it; the server logs the actual reason for developers.
+const LOGIN_ERRORS = {
+    unavailable: "Google sign-in is unavailable right now.",
+    cancelled: "Sign-in was cancelled.",
+    expired: "Sign-in expired before it finished. Sign in again.",
+};
+
+// The message for a failed sign-in named in the route's query, or null.
 export function loginErrorFrom(hash) {
     const query = hash.split("?")[1];
     if (!query) return null;
-    return new URLSearchParams(query).get("login_error");
+    const code = new URLSearchParams(query).get("login_error");
+    if (code === null) return null;
+    return LOGIN_ERRORS[code] ?? LOGIN_ERRORS.unavailable;
 }
 
 export async function fetchMe(signal) {

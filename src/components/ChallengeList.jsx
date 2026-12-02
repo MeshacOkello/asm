@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import ErrorMessage from "./ErrorMessage";
+import ErrorMessage, { InlineError } from "./ErrorMessage";
 import { ChallengeRequestError, DIFFICULTIES, collectTags, difficultyLabel, filterProblems, requestJson, tagLabel } from "../challenges/problems";
 import { loadProgress, progressStatus } from "../challenges/storage";
 import { statusText } from "../challenges/scoring";
@@ -96,10 +96,7 @@ export default function ChallengeList({ user, onAccountChange }) {
                     </p>
                 </header>
 
-                {loginError && (
-                    <ErrorMessage error={{ kind: "request", message: loginError, parts: null, line: null,
-                        sourceLine: null, suggestion: "Select Sign in to try again.", detail: null }} />
-                )}
+                {loginError && <InlineError>{loginError}</InlineError>}
                 <ImportOffer user={user} onDone={onAccountChange} />
                 {error && <ErrorMessage error={error} />}
 
