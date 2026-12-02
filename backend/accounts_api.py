@@ -19,7 +19,7 @@ import errors
 import rankings
 import scoring
 import streaks
-from responses import bad_request, error_response, parse_body, read_code
+from responses import error_response, parse_body, read_code, unreadable_request
 
 bp = Blueprint('accounts', __name__)
 logger = logging.getLogger(__name__)
@@ -32,11 +32,14 @@ HISTORY_LIMIT = 200
 
 
 def not_found():
-    return error_response(errors.payload(errors.REQUEST, 'There is no such submission.'), 404)
+    return error_response(errors.payload(
+        errors.REQUEST, "That submission doesn't exist, or it belongs to another account.",
+        suggestion="Open your submissions from a challenge's Submissions tab."), 404)
 
 
 def cross_site():
-    return error_response(errors.payload(errors.REQUEST, 'Cross-site request refused.'), 403)
+    response, _ = unreadable_request('cross-site request refused: the Origin header names another site')
+    return response, 403
 
 
 # --- judging -----------------------------------------------------------------
@@ -95,7 +98,7 @@ def submit(slug):
         return missing
     data, unreadable = parse_body()
     if unreadable is not None:
-        return bad_request(unreadable)
+        return unreadable_request(unreadable)
     source, invalid = read_code(data)
     if invalid:
         return invalid
@@ -292,7 +295,7 @@ def draft(slug):
         return cross_site()
     data, unreadable = parse_body()
     if unreadable is not None:
-        return bad_request(unreadable)
+        return unreadable_request(unreadable)
     source, invalid = read_code(data)
     if invalid:
         return invalid
@@ -328,7 +331,7 @@ def import_local():
             errors.REQUEST, 'Progress from this browser was already imported.'), 409)
     data, unreadable = parse_body()
     if unreadable is not None:
-        return bad_request(unreadable)
+        return unreadable_request(unreadable)
     now = db.now_ms()
     imported = {'drafts': 0, 'progress': 0}
     with db.engine.begin() as connection:

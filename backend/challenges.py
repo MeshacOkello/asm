@@ -11,7 +11,7 @@ import problems as problem_files
 import reference_totals as reference_cache
 import scoring
 from assembly_worker import ASSEMBLY_TIMEOUT, GradingTimeout, grade_in_worker, timeout_error
-from responses import bad_request, error_response, parse_body, read_code
+from responses import error_response, parse_body, read_code, unreadable_request
 
 bp = Blueprint('challenges', __name__)
 
@@ -189,7 +189,7 @@ def run_problem(slug):
         return missing
     data, unreadable = parse_body()
     if unreadable is not None:
-        return bad_request(unreadable)
+        return unreadable_request(unreadable)
     source, invalid = read_code(data)
     if invalid:
         return invalid

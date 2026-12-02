@@ -26,8 +26,8 @@ UNSUPPORTED = 'unsupported'
 RUNTIME = 'runtime'
 INTERNAL = 'internal'
 
-INTERNAL_MESSAGE = ('The simulator hit an internal error and stopped this run. '
-                    'Your program was not the cause. The details were logged on the server.')
+INTERNAL_MESSAGE = ('The simulator hit an internal error and stopped. '
+                    "Your program wasn't the cause; try again in a moment.")
 
 # Mnemonics the simulator covers, used only to suggest a correction for a
 # misspelling. Keystone, not this list, decides what actually assembles.

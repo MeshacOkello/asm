@@ -21,7 +21,7 @@ from sqlalchemy import insert, select
 
 FACT = PROBLEMS['recursive-factorial']
 SUM_TO_N = PROBLEMS['sum-to-n']
-GOOGLE = {'GOOGLE_CLIENT_ID': 'client-123.apps.googleusercontent.com',
+GOOGLE = {'GOOGLE_CLIENT_ID': '123456789012-abc123def456.apps.googleusercontent.com',
           'GOOGLE_CLIENT_SECRET': 'secret', 'AUTH_DEV_LOGIN': '0'}
 
 
@@ -90,10 +90,16 @@ class GoogleSignInTests(unittest.TestCase):
         with db.engine.connect() as connection:
             self.assertEqual(connection.execute(select(db.users.c.name)).scalars().all(), ['Ada King'])
 
+    def failure_code(self, response):
+        """The login_error a failed sign-in sends back: a code, never a sentence."""
+        location = response.headers['Location']
+        self.assertTrue(location.startswith('/#/problems?login_error='), location)
+        return location.split('login_error=', 1)[1]
+
     def test_state_must_match(self):
         self.begin()
         response, exchange = self.finish('forged-state')
-        self.assertIn('login_error', response.headers['Location'])
+        self.assertEqual(self.failure_code(response), 'expired')
         exchange.assert_not_called()
         self.assertIsNone(self.client.get('/api/me').get_json()['user'])
 
@@ -102,7 +108,7 @@ class GoogleSignInTests(unittest.TestCase):
                        {'iss': 'https://evil.example'}):
             with self.subTest(claims=claims):
                 response, _ = self.finish(self.begin()['state'][0], claims)
-                self.assertIn('login_error', response.headers['Location'])
+                self.assertEqual(self.failure_code(response), 'unavailable')
                 self.assertIsNone(self.client.get('/api/me').get_json()['user'])
 
     def test_next_cannot_leave_the_app(self):
@@ -124,10 +130,37 @@ class GoogleSignInTests(unittest.TestCase):
     def test_dev_login_is_off_unless_enabled(self):
         self.assertEqual(self.client.get('/auth/dev-login').status_code, 404)
 
-    def test_login_without_credentials_explains(self):
+    def test_login_without_credentials_logs_why(self):
         app.config.update(GOOGLE_CLIENT_ID='', GOOGLE_CLIENT_SECRET='')
-        response = self.client.get('/auth/login')
-        self.assertIn('login_error', response.headers['Location'])
+        with self.assertLogs(app.logger, 'WARNING') as logs:
+            response = self.client.get('/auth/login')
+        self.assertEqual(self.failure_code(response), 'unavailable')
+        self.assertIn('GOOGLE_CLIENT_SECRET', '\n'.join(logs.output))
+
+    def test_a_malformed_client_id_never_reaches_google(self):
+        # A stray word pasted after the ID: Google would answer invalid_client.
+        for client_id in (GOOGLE['GOOGLE_CLIENT_ID'] + 'git', ' ' + GOOGLE['GOOGLE_CLIENT_ID'],
+                          '"' + GOOGLE['GOOGLE_CLIENT_ID'] + '"', 'my-client-id'):
+            with self.subTest(client_id=client_id):
+                app.config.update(GOOGLE_CLIENT_ID=client_id)
+                with self.assertLogs(app.logger, 'WARNING') as logs:
+                    response = self.client.get('/auth/login')
+                self.assertEqual(self.failure_code(response), 'unavailable')
+                self.assertIn('GOOGLE_CLIENT_ID is not a Google OAuth client ID', '\n'.join(logs.output))
+
+    def test_cancelling_at_google_is_its_own_code(self):
+        state = self.begin()['state'][0]
+        response = self.client.get(f'/auth/callback?state={state}&error=access_denied')
+        self.assertEqual(self.failure_code(response), 'cancelled')
+
+    def test_a_refused_token_exchange_logs_googles_reason(self):
+        state = self.begin()['state'][0]
+        refusal = auth.GoogleError('Google refused the sign-in: The OAuth client was not found.')
+        with mock.patch.object(auth, 'exchange_code', side_effect=refusal), \
+                self.assertLogs(app.logger, 'WARNING') as logs:
+            response = self.client.get(f'/auth/callback?state={state}&code=the-code')
+        self.assertEqual(self.failure_code(response), 'unavailable')
+        self.assertIn('OAuth client was not found', '\n'.join(logs.output))
 
 
 class GoogleErrorMessageTests(unittest.TestCase):

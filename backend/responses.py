@@ -21,13 +21,25 @@ def error_response(error, code):
     return jsonify(body), code
 
 
-def bad_request(message, *, suggestion=None):
+# What a student sees when the page sent something the server cannot use.
+# The precise reason (a field name, a header) goes in `detail`, which the
+# frontend logs to the browser console for developers instead of showing it.
+UNREADABLE = "The simulator couldn't read that request. Reload the page and try again."
+TOO_LONG = 'Your program is too long to send. Shorten it and try again.'
+
+
+def bad_request(message, *, suggestion=None, detail=None):
     return error_response(
-        errors.payload(errors.REQUEST, message, suggestion=suggestion), 400)
+        errors.payload(errors.REQUEST, message, suggestion=suggestion, detail=detail), 400)
+
+
+def unreadable_request(reason):
+    """A malformed request: a plain sentence for the student, the reason for developers."""
+    return bad_request(UNREADABLE, detail=reason)
 
 
 def parse_body():
-    """Decode the request body, or say precisely how it was unreadable."""
+    """Decode the request body, or say precisely (for developers) how it was unreadable."""
     if not request.is_json:
         return None, 'The request must be sent as JSON with Content-Type: application/json.'
     try:
@@ -43,7 +55,7 @@ def read_code(data, field='code'):
     """The source text in `field`, or a ready 400 response explaining why not."""
     source = data.get(field)
     if not isinstance(source, str):
-        return None, bad_request(f'{field} must be a string', suggestion='Send the editor contents as code.')
+        return None, unreadable_request(f'{field} must be a string')
     if len(source.encode('utf-8', errors='replace')) > MAX_SOURCE_BYTES:
-        return None, bad_request(f'{field} must be at most {MAX_SOURCE_BYTES} bytes')
+        return None, bad_request(TOO_LONG, detail=f'{field} must be at most {MAX_SOURCE_BYTES} bytes')
     return source, None

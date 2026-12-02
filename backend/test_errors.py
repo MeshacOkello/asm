@@ -9,6 +9,7 @@ import unittest
 from unittest import mock
 
 import app as backend_app
+import responses
 
 from app import app
 from assembler import AssemblyError, assemble_program
@@ -232,7 +233,11 @@ done: nop
                 self.assertEqual(response.status_code, 400)
                 error = self.error(response)
                 self.assertEqual(error['kind'], 'request')
-                self.assertIn(expected, error['message'])
+                # The student reads a sentence; field names and headers are
+                # only in the detail, which the frontend logs for developers.
+                self.assertEqual(error['message'],
+                                 responses.TOO_LONG if expected == 'at most' else responses.UNREADABLE)
+                self.assertIn(expected, error['detail'])
                 # A request problem is never blamed on a line of the program.
                 self.assertNotIn('line', error)
         self.assert_still_usable()
@@ -245,7 +250,9 @@ done: nop
                 self.assertEqual(response.status_code, code)
                 error = self.error(response)
                 self.assertEqual(error['kind'], 'request')
-                self.assertEqual(error['detail'], f'HTTP {code}')
+                # The status and route are for developers: in the detail, not the message.
+                self.assertTrue(error['detail'].startswith(f'HTTP {code} for {method} {path}'))
+                self.assertEqual(error['message'], responses.UNREADABLE)
 
     def test_input_events_for_another_run_are_a_request_error(self):
         response = self.simulate('bl getchar\n', [{'request_id': 'stale', 'text': 'a'}])
@@ -486,7 +493,7 @@ done: nop
         self.assertEqual(error['kind'], 'internal')
         self.assertEqual(error['detail'], 'RuntimeError')
         # The student is told it is not their program, and sees no internals.
-        self.assertIn('was not the cause', error['message'])
+        self.assertIn("wasn't the cause", error['message'])
         self.assertNotIn('deliberate fault', json.dumps(response.get_json()))
         # The traceback is kept on the server instead.
         self.assertIn('Traceback', '\n'.join(logged.output))

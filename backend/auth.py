@@ -48,6 +48,14 @@ DAY_MS = 24 * 60 * 60 * 1000
 # the login link cannot be used to send anyone to another site.
 NEXT_ROUTE = re.compile(r'^/#/[A-Za-z0-9_\-/]*$')
 DEFAULT_NEXT = '/#/problems'
+# The shape of every Google OAuth client ID. A value that does not match
+# cannot work, and Google would only answer "invalid_client".
+GOOGLE_CLIENT_ID = re.compile(r'^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$')
+# Why a sign-in failed, as the frontend is told it: a code, never text, so the
+# page cannot be made to show words from a link. The reason itself is logged.
+LOGIN_UNAVAILABLE = 'unavailable'   # nothing the student can do about it
+LOGIN_CANCELLED = 'cancelled'       # they backed out at Google
+LOGIN_EXPIRED = 'expired'           # the attempt went stale; starting again works
 
 
 class GoogleError(Exception):
@@ -242,8 +250,25 @@ def verified_claims(tokens):
     return claims
 
 
-def login_failed(message):
-    return redirect(f'/#/problems?login_error={urllib.parse.quote(message)}')
+def login_failed(code, reason):
+    """Send the student back with a short error code; log the reason for developers."""
+    current_app.logger.warning('Google sign-in failed (%s): %s', code, reason)
+    return redirect(f'/#/problems?login_error={code}')
+
+
+def configuration_problem():
+    """Why Google sign-in cannot start with this configuration, or None."""
+    client_id, secret = setting('GOOGLE_CLIENT_ID'), setting('GOOGLE_CLIENT_SECRET')
+    if not client_id or not secret:
+        return ('GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are not both set. Put them in '
+                'backend/.env (python-dotenv loads it for flask run) or the environment.')
+    if not GOOGLE_CLIENT_ID.match(client_id):
+        return (f'GOOGLE_CLIENT_ID is not a Google OAuth client ID: it is {len(client_id)} '
+                f'characters ending in {client_id[-12:]!r}, but should look like '
+                '<digits>-<letters and digits>.apps.googleusercontent.com. Flask reads '
+                'backend/.env only when it starts, so restart it after editing the file; '
+                'a variable already set in the shell takes precedence over the file.')
+    return None
 
 
 @bp.route('/auth/login')
@@ -252,7 +277,9 @@ def login():
     if not setting('GOOGLE_CLIENT_ID') or not setting('GOOGLE_CLIENT_SECRET'):
         if str(setting('AUTH_DEV_LOGIN', '')) == '1':
             return redirect(f'/auth/dev-login?next={urllib.parse.quote(next_route)}')
-        return login_failed('Google sign-in is not configured on this server.')
+    problem = configuration_problem()
+    if problem:
+        return login_failed(LOGIN_UNAVAILABLE, problem)
     state = secrets.token_urlsafe(24)
     verifier = secrets.token_urlsafe(48)
     session['oauth'] = {'state': state, 'verifier': verifier, 'next': next_route}
@@ -269,14 +296,18 @@ def login():
 def callback():
     pending = session.pop('oauth', None)
     if not pending or not secrets.compare_digest(str(request.args.get('state', '')), pending['state']):
-        return login_failed('The sign-in expired or did not start here. Try again.')
-    if request.args.get('error') or not request.args.get('code'):
-        return login_failed('Google sign-in was cancelled.')
+        return login_failed(LOGIN_EXPIRED, 'the OAuth state is missing or does not match: the '
+                            'sign-in expired, or started in another browser or tab')
+    google_error = request.args.get('error')
+    if google_error == 'access_denied':
+        return login_failed(LOGIN_CANCELLED, 'the user declined at Google (access_denied)')
+    if google_error or not request.args.get('code'):
+        return login_failed(LOGIN_UNAVAILABLE, f'Google redirected back with error '
+                            f'{google_error or "(none)"} and no authorization code')
     try:
         claims = verified_claims(exchange_code(request.args['code'], pending['verifier']))
     except GoogleError as error:
-        current_app.logger.warning('Google sign-in failed: %s', error)
-        return login_failed(str(error))
+        return login_failed(LOGIN_UNAVAILABLE, str(error))
     user = upsert_user(claims['sub'], claims.get('email'), claims.get('name'), claims.get('picture'))
     return start_session(redirect(pending['next']), user.id)
 

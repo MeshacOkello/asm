@@ -11,7 +11,8 @@ import errors
 from assembler import AssemblyError
 from assembly_worker import AssemblyTimeout, assemble_in_worker, timeout_error
 from linker import attach as link_program
-from responses import MAX_SOURCE_BYTES, bad_request, error_response, parse_body
+from responses import (MAX_SOURCE_BYTES, TOO_LONG, UNREADABLE, bad_request, error_response,
+                       parse_body, unreadable_request)
 from heap import HeapError
 from library_io import InputProtocolError
 from simulator import run_program
@@ -40,16 +41,12 @@ def handle_http_error(error):
     The frontend parses every response as JSON, so an HTML error page would
     surface to the student as a parser error instead of the real problem.
     """
-    messages = {
-        400: 'The request body was not valid JSON.',
-        404: 'There is no such endpoint on the simulator backend.',
-        405: 'That HTTP method is not allowed on this endpoint.',
-        413: 'The request body is too large.',
-        415: 'The request must be sent as JSON with Content-Type: application/json.',
-    }
-    message = messages.get(error.code) or error.description or 'The request could not be handled.'
-    payload = errors.payload(errors.REQUEST, message, detail=f'HTTP {error.code}')
-    return error_response(payload, error.code or 400)
+    # The student gets a sentence; the status, method and path are for
+    # developers, in the log and in `detail` (which the browser console shows).
+    message = TOO_LONG if error.code == 413 else UNREADABLE
+    detail = f'HTTP {error.code} for {request.method} {request.path}: {error.description}'
+    logger.info('Request refused: %s', detail)
+    return error_response(errors.payload(errors.REQUEST, message, detail=detail), error.code or 400)
 
 
 @app.errorhandler(Exception)
@@ -104,22 +101,22 @@ def section_layout(program):
 
 
 def validate(data):
-    """Check the fields before any work. Returns a message, or None if valid."""
+    """Check the fields before any work. Returns an error response, or None if valid."""
     source = data.get('assembly_code')
     if not isinstance(source, str):
-        return 'assembly_code must be a string', 'Send the editor contents as assembly_code.'
+        return unreadable_request('assembly_code must be a string')
     if len(source.encode('utf-8', errors='replace')) > MAX_SOURCE_BYTES:
-        return f'assembly_code must be at most {MAX_SOURCE_BYTES} bytes', None
+        return bad_request(TOO_LONG, detail=f'assembly_code must be at most {MAX_SOURCE_BYTES} bytes')
 
     events = data.get('input_events', [])
     if (not isinstance(events, list) or len(events) > MAX_INPUT_EVENTS
             or any(not isinstance(event, dict) for event in events)):
-        return 'input_events must be a list of input submissions', None
+        return unreadable_request('input_events must be a list of input submissions')
 
     limit = data.get('execution_limit', EXECUTION_LIMIT)
     if type(limit) is not int or not 1 <= limit <= EXECUTION_LIMIT:
-        return f'execution_limit must be an integer from 1 to {EXECUTION_LIMIT}', None
-    return None, None
+        return unreadable_request(f'execution_limit must be an integer from 1 to {EXECUTION_LIMIT}')
+    return None
 
 
 def safe_explanations(*arguments):
@@ -136,10 +133,10 @@ def safe_explanations(*arguments):
 def simulate():
     data, unreadable = parse_body()
     if unreadable is not None:
-        return bad_request(unreadable)
-    message, suggestion = validate(data)
-    if message is not None:
-        return bad_request(message, suggestion=suggestion)
+        return unreadable_request(unreadable)
+    invalid = validate(data)
+    if invalid is not None:
+        return invalid
 
     assembly_code = data['assembly_code']
     input_events = data.get('input_events', [])
@@ -269,9 +266,10 @@ DIST = Path(os.environ.get('FRONTEND_DIST', Path(__file__).parent.parent / 'dist
 @app.route('/')
 def frontend():
     if not (DIST / 'index.html').is_file():
+        logger.warning('No built frontend in %s: run "npm run build", or open the Vite dev '
+                       'server ("npm run dev") during development.', DIST)
         return error_response(errors.payload(
-            errors.REQUEST, 'The frontend has not been built.',
-            suggestion='Run "npm run build", or use "npm run dev" during development.'), 404)
+            errors.REQUEST, "This page isn't available on this server."), 404)
     return send_from_directory(DIST, 'index.html')
 
 
